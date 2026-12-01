@@ -18,12 +18,5 @@ window.CRM_CONFIG = {
 
   // Firebase project: astral-bd-326a0
   // (set this back to `firebase: null` to return to demo mode)
-  firebase: null, _live: {
-    apiKey: 'AIzaSyAEJM4xnoy6JGWBEMIWnEM78hteotKE6fg',
-    authDomain: 'astral-bd-326a0.firebaseapp.com',
-    projectId: 'astral-bd-326a0',
-    storageBucket: 'astral-bd-326a0.firebasestorage.app',
-    messagingSenderId: '766001338914',
-    appId: '1:766001338914:web:c2edf07e6d02db5e92887b'
-  }
+  firebase: null
 };
