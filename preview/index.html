@@ -871,6 +871,15 @@ button.nchip:hover{border-color:currentColor}
 #m-meta{font-size:12.5px;color:var(--ink-3);margin:14px 0 0}
 .lmeet{margin-top:6px}
 .flabel{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.mst.priv{background:var(--fill);color:var(--ink-2)}
+#mdrawer .m-vis{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#mdrawer .m-vis legend{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:6px;padding:0}
+#mdrawer .m-vis label{display:flex;flex-direction:row;gap:10px;align-items:flex-start;margin:0;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+#mdrawer .m-vis label:has(input:checked){border-color:var(--blue);background:var(--wash)}
+#mdrawer .m-vis input{width:16px;height:16px;min-height:0;margin:2px 0 0;padding:0;flex:none;box-shadow:none;accent-color:var(--blue)}
+#mdrawer .m-vis small{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
+.m-ro{margin:0;background:var(--fill);border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--ink-2)}
+@media(max-width:520px){#mdrawer .m-vis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1124,7 +1133,12 @@ button.nchip:hover{border-color:currentColor}
     </header>
     <div class="dr-body">
       <div class="fgrid">
+        <p class="span2 m-ro" id="m-ro" hidden></p>
         <label class="span2">Title<input id="m-title" placeholder="e.g. Campaign 2 scoping call" autocomplete="off"></label>
+        <fieldset class="span2 m-vis" id="m-vis"><legend>Who can see this</legend>
+          <label><input type="radio" name="m-vis" value="private" checked><span><b>Only me</b><small>Private. No one else in the CRM can see it.</small></span></label>
+          <label><input type="radio" name="m-vis" value="team"><span><b>Whole team</b><small>Everyone with CRM access can read it. Only you can edit.</small></span></label>
+        </fieldset>
         <label>Type<select id="m-kind"><option>Meeting</option><option>Call</option><option>Site visit</option><option>Conference</option><option>Note</option></select></label>
         <label>Organisation<input id="m-org" list="dl-orgs" autocomplete="off"></label>
         <label>Date<input type="date" id="m-date"></label>
@@ -1438,13 +1452,27 @@ async function createFirebaseStore(cfg, onSignedIn, onSignedOut, onError) {
       }
     };
   };
+  // meeting notes: two queries, because private notes are readable by their author only
+  const makeMeetingsColl = () => {
+    const base = makeColl('meetings'); let un = [];
+    return Object.assign({}, base, {
+      subscribe(fn) {
+        this.unsubscribe();
+        const col = fsM.collection(db, 'meetings'), parts = [new Map(), new Map()];
+        const emit = () => fn([...new Map([...parts[0], ...parts[1]]).values()]);
+        [fsM.query(col, fsM.where('visibility', '==', 'team')), fsM.query(col, fsM.where('by', '==', store.user))].forEach((q, i) =>
+          un.push(fsM.onSnapshot(q, snap => { parts[i] = new Map(snap.docs.map(d => [d.id, d.data()])); emit(); }, err => onError(err, 'meetings'))));
+      },
+      unsubscribe() { un.forEach(u => u()); un = []; }
+    });
+  };
   const store = Object.assign(makeColl('leads'), {
     mode: 'sync', user: '',
     contacts: makeColl('contacts'),
     briefings: makeColl('briefings'),
     partners: makeColl('partnerships'),
     feedback: makeColl('feedback'),
-    meetings: makeColl('meetings'),
+    meetings: makeMeetingsColl(),
     async signIn(email, pass) { await authM.signInWithEmailAndPassword(auth, email, pass); },
     async signOut() { store.unsubscribe(); store.contacts.unsubscribe(); store.briefings.unsubscribe(); store.partners.unsubscribe(); store.feedback.unsubscribe(); store.meetings.unsubscribe(); await authM.signOut(auth); }
   });
@@ -3683,18 +3711,20 @@ function bindProposal() {
 
 /* ---------- meetings & notes ---------- */
 const M_KINDS = ['Meeting', 'Call', 'Site visit', 'Conference', 'Note'];
-function blankMeeting() { const now = new Date().toISOString(); return { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: '', kind: 'Meeting', date: today(), time: '', org: '', leadIds: [], attendees: '', body: '', by: '', created: now, updated: now, updatedBy: '' }; }
+function blankMeeting() { const now = new Date().toISOString(); return { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: '', kind: 'Meeting', date: today(), time: '', org: '', leadIds: [], attendees: '', body: '', visibility: 'private', by: '', created: now, updated: now, updatedBy: '' }; }
 function normaliseMeeting(raw) {
   const m = Object.assign(blankMeeting(), raw || {});
   ['title', 'kind', 'date', 'time', 'org', 'attendees', 'body', 'by', 'updatedBy'].forEach(k => m[k] = m[k] == null ? '' : String(m[k]));
   if (!M_KINDS.includes(m.kind)) m.kind = 'Meeting';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(m.date)) m.date = '';
   m.leadIds = (Array.isArray(m.leadIds) ? m.leadIds : []).map(String);
+  m.visibility = m.visibility === 'team' ? 'team' : 'private';
   return m;
 }
 const mHasNotes = m => !!m.body.trim();
+const mMine = m => !m.by || m.by === who();
 const mUpcoming = m => !mHasNotes(m) && m.date && m.date > today();
-const mNeedsNotes = m => !mHasNotes(m) && m.kind !== 'Note' && m.date && m.date <= today();
+const mNeedsNotes = m => !mHasNotes(m) && m.kind !== 'Note' && m.date && m.date <= today() && mMine(m);
 const mDay = d => { try { return parseYmd(d); } catch { return null; } };
 const mDateText = m => { const d = mDay(m.date); return d ? d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' }) + (m.time ? ' · ' + m.time : '') : 'No date'; };
 function mForLead(l) { const k = orgKey(l.company); return state.meetings.filter(m => m.leadIds.includes(l.id) || (k && orgKey(m.org) === k)).sort((a, b) => (b.date || '').localeCompare(a.date || '')); }
@@ -3704,7 +3734,7 @@ function mCard(m) {
   const d = mDay(m.date), st = mHasNotes(m) ? '' : mUpcoming(m) ? '<span class="mst up">Upcoming</span>' : mNeedsNotes(m) ? '<span class="mst need">Needs notes</span>' : '';
   return `<article class="mcard" data-mid="${esc(m.id)}">
     <div class="mdate" aria-hidden="true"><b>${d ? d.getDate() : '–'}</b><span>${d ? d.toLocaleDateString('en-GB', { month: 'short' }) : ''}</span></div>
-    <div class="mmain"><div class="mtop"><button type="button" class="co" data-mopen="${esc(m.id)}">${esc(m.title || m.org || 'Untitled')}</button>${st}</div>
+    <div class="mmain"><div class="mtop"><button type="button" class="co" data-mopen="${esc(m.id)}">${esc(m.title || m.org || 'Untitled')}</button>${st}${m.visibility === 'private' ? '<span class="mst priv">Only me</span>' : ''}</div>
       <div class="sub">${esc([m.kind, m.org, mDateText(m)].filter(Boolean).join(' · '))}</div>
       ${m.leadIds.length ? `<div class="mchips">${mLeadChips(m)}</div>` : ''}
       ${mHasNotes(m) ? `<p class="msnip">${esc(m.body.slice(0, 420))}</p>` : ''}
@@ -3756,9 +3786,14 @@ function openMeeting(id, preset) {
   $('#m-title-h').textContent = state.misNew ? 'New meeting note' : (m.title || m.org || 'Meeting note');
   $('#m-title').value = m.title; $('#m-kind').value = m.kind; $('#m-date').value = m.date; $('#m-time').value = m.time;
   $('#m-org').value = m.org; $('#m-att').value = m.attendees; $('#m-body').value = m.body;
+  document.querySelectorAll('#m-vis input').forEach(x => x.checked = x.value === m.visibility);
+  const ro = !state.misNew && !mMine(m); state.mreadonly = ro;
+  $('#m-ro').hidden = !ro; $('#m-ro').textContent = ro ? `Written by ${personName(m.by)}. Only they can change it.` : '';
+  $('#meeting-form').querySelectorAll('input,select,textarea').forEach(x => x.disabled = ro);
+  $('#m-vis').hidden = ro; $('#m-dict').hidden = ro; $('#meeting-form button[type=submit]').hidden = ro;
   mLeadPicker(m.org, m.leadIds); mGrow(); mCount();
   $('#m-meta').textContent = state.misNew ? '' : `Added ${new Date(m.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}${m.by ? ' by ' + personName(m.by) : ''}. Last updated ${rel(m.updated)}${m.updatedBy ? ' by ' + personName(m.updatedBy) : ''}.`;
-  $('#m-delete').hidden = state.misNew;
+  $('#m-delete').hidden = state.misNew || ro;
   $('#dl-orgs').innerHTML = [...new Set(state.contacts.map(x => x.company).concat(state.leads.map(x => x.company), state.partners.map(x => x.org), state.meetings.map(x => x.org)).filter(Boolean))].sort().map(o => `<option value="${esc(o)}">`).join('');
   $('#scrim').hidden = false;
   const d = $('#mdrawer'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); d.querySelector('.dr-body').scrollTop = 0;
@@ -3775,24 +3810,26 @@ function mCount() { const n = $('#m-body').value.trim().split(/\s+/).filter(Bool
 async function saveMeeting(e) {
   if (e) e.preventDefault();
   mDictStop();
+  if (state.mreadonly) return;
   const m = Object.assign({}, state.mediting, {
     title: $('#m-title').value.trim(), kind: $('#m-kind').value, date: $('#m-date').value, time: $('#m-time').value, org: $('#m-org').value.trim(),
+    visibility: ($('#m-vis input:checked') || {}).value === 'team' ? 'team' : 'private',
     attendees: $('#m-att').value.trim(), body: $('#m-body').value.replace(/\s+$/, ''), leadIds: [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value)
   });
   if (!m.title && !m.org && !m.body.trim()) { $('#m-title').focus(); toast('Add a title, an organisation or some notes first'); return; }
   if (!m.title) m.title = (m.kind === 'Note' ? 'Note' : m.kind) + (m.org ? ' with ' + m.org : '');
-  const now = new Date().toISOString(); m.updated = now; m.updatedBy = who(); if (state.misNew) m.by = who();
+  const now = new Date().toISOString(); m.updated = now; m.updatedBy = who(); if (state.misNew || !m.by) m.by = who();
   try { await store.meetings.save(m); closeMeeting(); toast(mHasNotes(m) ? 'Notes saved' : 'Meeting saved. Add notes after it happens'); }
   catch (err) { toast('Could not save: ' + (err.message || err)); }
 }
 async function deleteMeeting() {
-  const m = state.mediting; if (!m || state.misNew) return;
+  const m = state.mediting; if (!m || state.misNew || state.mreadonly) return;
   if (!confirm(`Delete "${m.title || m.org}"? This cannot be undone.`)) return;
   try { await store.meetings.remove(m.id); closeMeeting(); toast('Note deleted'); } catch (err) { toast('Could not delete: ' + (err.message || err)); }
 }
 function exportMeetings() {
-  const head = ['Date', 'Time', 'Type', 'Title', 'Organisation', 'Linked leads', 'Attendees', 'Notes', 'By', 'Last updated'];
-  const rows = state.meetings.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(m => [m.date, m.time, m.kind, m.title, m.org, m.leadIds.map(id => { const l = state.leads.find(x => x.id === id); return l ? oppTitle(l) : ''; }).filter(Boolean).join('; '), m.attendees, m.body, personName(m.by), m.updated]);
+  const head = ['Date', 'Time', 'Type', 'Title', 'Organisation', 'Linked leads', 'Attendees', 'Notes', 'By', 'Visible to', 'Last updated'];
+  const rows = state.meetings.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(m => [m.date, m.time, m.kind, m.title, m.org, m.leadIds.map(id => { const l = state.leads.find(x => x.id === id); return l ? oppTitle(l) : ''; }).filter(Boolean).join('; '), m.attendees, m.body, personName(m.by), m.visibility === 'team' ? 'Whole team' : 'Only ' + personName(m.by), m.updated]);
   download(`astral-meeting-notes-${today()}.csv`, [head].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n'));
 }
 // dictation (Chrome and Edge)
@@ -3829,7 +3866,7 @@ async function loadExampleMeetings() {
       body: 'Example notes.\n\n• Happy with campaign 1 data quality; want to repeat with 6 more samples.\n• Budget for campaign 2 approved in principle; formal sign-off in January.\n• Asked us for 2 date options in Q1 and a revised quote by end of month.\n• Concern: turnaround for post-irradiation examination. Agreed to share our PIE partner options.\n\nActions\n- Harriet: revised quote by 30th\n- Jiffin: send date options' },
     { title: 'Example: intro meeting at the Suppliers\' Event', kind: 'Conference', date: d(-5), org: te ? te.company : 'Tokamak Energy', leadIds: te ? [te.id] : [], attendees: 'Procurement manager' },
     { title: 'Example: framework pricing discussion', kind: 'Meeting', date: d(4), time: '14:00', org: te ? te.company : 'Tokamak Energy', leadIds: te ? [te.id] : [], attendees: 'Procurement manager, engineering lead' }
-  ].map(x => normaliseMeeting(Object.assign(blankMeeting(), x, { by: who(), updatedBy: who() })));
+  ].map((x, i) => normaliseMeeting(Object.assign(blankMeeting(), x, { by: who(), updatedBy: who(), visibility: i === 1 ? 'private' : 'team' })));
   await store.meetings.saveMany(ex); toast('Example notes added');
 }
 function bindMeetings() {
