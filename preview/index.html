@@ -859,9 +859,23 @@ button.nchip:hover{border-color:currentColor}
 .mnudge>div{flex:1 1 260px;font-size:14px}
 .mnudge .co{font-size:14px}
 .mtab-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
-#mdrawer .m-body-wrap{display:grid;gap:6px}
-#mdrawer .m-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-#m-body{width:100%;min-height:260px;font:inherit;font-size:15px;line-height:1.55;resize:vertical}
+#mdrawer .m-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#mdrawer .m-bar #m-count{margin-left:auto}
+#mdrawer{width:calc(100vw - 248px)}
+body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
+#mdrawer .dr-body{display:flex;flex-direction:column}
+.m-layout{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:22px;flex:1 0 auto}
+.m-side{align-content:start}
+.m-main{display:flex;flex-direction:column;gap:8px}
+#m-body{flex:1;width:100%;min-height:calc(100vh - 250px);font:inherit;font-size:16px;line-height:1.6;resize:vertical;padding:14px 16px}
+#m-acts{display:grid;gap:6px}
+.mact{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--fill);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.mact.done b{text-decoration:line-through;color:var(--ink-3)}
+.mact small{display:block;color:var(--ink-3);font-size:12px}
+#mdrawer .mact label{margin:0;display:block;padding-top:1px}
+#mdrawer .mact input{width:16px;height:16px;min-height:0;margin:0;padding:0;box-shadow:none;accent-color:var(--blue)}
+.mact-add{display:grid;gap:6px;border:1px dashed var(--line-strong);border-radius:10px;padding:8px 10px}
+@media(max-width:900px){#mdrawer,body:has(.app.collapsed) #mdrawer{width:100vw}.m-layout{grid-template-columns:minmax(0,1fr)}#m-body{min-height:320px}}
 #m-dict[aria-pressed="true"]{background:var(--alert-wash);color:var(--alert)}
 #m-leads{display:grid;gap:6px}
 #mdrawer #m-leads label{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-weight:600;font-size:13.5px;color:var(--ink);margin:0;background:var(--fill);border-radius:10px;padding:9px 11px}
@@ -880,6 +894,32 @@ button.nchip:hover{border-color:currentColor}
 #mdrawer .m-vis small{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
 .m-ro{margin:0;background:var(--fill);border-radius:10px;padding:9px 12px;font-size:13.5px;color:var(--ink-2)}
 @media(max-width:520px){#mdrawer .m-vis{grid-template-columns:1fr}}
+
+/* lead actions */
+.acts{display:grid;gap:8px}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--fill);border-radius:12px;padding:10px 12px;border-left:3px solid var(--blue)}
+.act.late{border-left-color:var(--alert)}
+.act.today{border-left-color:var(--amber)}
+.act-chk{display:block;padding-top:9px;margin:0}
+.drawer .act-chk input{width:18px;height:18px;min-height:0;margin:0;padding:0;box-shadow:none;accent-color:var(--blue)}
+.act-f{display:grid;gap:6px;min-width:0}
+.act-row,.act-add-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.act-row input,.act-row select,.act-add-row input,.act-add-row select{flex:1 1 130px;min-width:0}
+.act-src{border:0;background:var(--wash);color:var(--blue-ink);font:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:4px 9px;cursor:pointer}
+.act-x{border:0;background:none;color:var(--ink-3);font:inherit;font-size:12px;cursor:pointer;padding:9px 2px}
+.act-x:hover{color:var(--alert)}
+.act-add{display:grid;gap:6px;border:1px dashed var(--line-strong);border-radius:12px;padding:10px 12px}
+.acts-empty{margin:0;font-size:13px}
+.acts-done summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)}
+.acts-done>div{display:grid;gap:4px;margin-top:6px}
+.drawer .act-donerow{display:flex;flex-direction:row;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-3);text-decoration:line-through;margin:0}
+.drawer .act-donerow input{width:16px;height:16px;min-height:0;margin:2px 0 0;padding:0;box-shadow:none}
+.act-donerow small{display:block;text-decoration:none}
+.acts input,.acts select,.act-add input,.act-add select,.mact-add input,.mact-add select{border:1px solid var(--line);border-radius:10px;background:var(--input);padding:8px 10px;color:var(--ink);font:inherit;font-weight:400;font-size:14px;width:100%;min-height:38px}
+.acts input:focus,.acts select:focus,.act-add input:focus,.act-add select:focus,.mact-add input:focus,.mact-add select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,124,246,.18)}
+.act-row input,.act-row select,.act-add-row input,.act-add-row select{width:auto}
+.acts .act-t{font-weight:600;background:var(--card)}
+.more-acts{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:600;color:var(--ink-3);background:var(--fill);border-radius:999px;padding:1px 7px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1043,11 +1083,13 @@ button.nchip:hover{border-color:currentColor}
         <label>Contact email<input id="f-email" type="email" autocomplete="off"></label>
         <label class="span2">Website<input id="f-website" inputmode="url" autocomplete="off"></label>
         <div class="span2 logorow"><span>Logo</span><span id="f-logo-prev"></span><button type="button" class="btn" id="f-logo-up">Upload logo</button><button type="button" class="btn" id="f-logo-remove" hidden>Remove</button><input type="file" id="f-logo-file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden><span class="hint" id="f-logo-hint"></span></div>
-        <div class="fsec">Next action</div>
-        <label class="span2">Next action<input id="f-next" autocomplete="off"></label>
-        <label>Due date<input id="f-date" type="date"></label>
-        <label>Action owner<select id="f-nextowner"></select></label>
-        <div class="doneWrap span2"><button type="button" class="btn" id="btn-done">Done, set the next one</button></div>
+        <div class="fsec">Actions</div>
+        <div class="span2 acts" id="f-actions"></div>
+        <div class="span2 act-add">
+          <input id="f-next" autocomplete="off" placeholder="Add an action, e.g. Send revised quote" aria-label="New action">
+          <div class="act-add-row"><input id="f-date" type="date" aria-label="Due date"><select id="f-nextowner" aria-label="Action owner"></select><button type="button" class="btn" id="btn-addact">Add action</button></div>
+        </div>
+        <details class="span2 acts-done" id="f-actdone" hidden><summary></summary><div></div></details>
         <div hidden class="fsec">Planner details</div>
         <label hidden class="span2">Labels<input id="f-tags" list="dl-tags" placeholder="e.g. Irradiation, Conference lead, Emailed" autocomplete="off"><span class="hint">Separate labels with commas</span></label>
         <label hidden>Assigned to<input id="f-team" placeholder="e.g. Harriet Allen, Becky Scoon" autocomplete="off"></label>
@@ -1132,20 +1174,19 @@ button.nchip:hover{border-color:currentColor}
       <button type="button" class="btn ghost" id="m-close">Close</button>
     </header>
     <div class="dr-body">
-      <div class="fgrid">
-        <p class="span2 m-ro" id="m-ro" hidden></p>
-        <label class="span2">Title<input id="m-title" placeholder="e.g. Campaign 2 scoping call" autocomplete="off"></label>
-        <fieldset class="span2 m-vis" id="m-vis"><legend>Who can see this</legend>
-          <label><input type="radio" name="m-vis" value="private" checked><span><b>Only me</b><small>Private. No one else in the CRM can see it.</small></span></label>
-          <label><input type="radio" name="m-vis" value="team"><span><b>Whole team</b><small>Everyone with CRM access can read it. Only you can edit.</small></span></label>
-        </fieldset>
-        <label>Type<select id="m-kind"><option>Meeting</option><option>Call</option><option>Site visit</option><option>Conference</option><option>Note</option></select></label>
-        <label>Organisation<input id="m-org" list="dl-orgs" autocomplete="off"></label>
-        <label>Date<input type="date" id="m-date"></label>
-        <label>Time<input type="time" id="m-time"></label>
-        <label class="span2">Who was there<input id="m-att" placeholder="Names or roles, theirs and ours" autocomplete="off"></label>
-        <div class="span2"><span class="flabel">Linked leads</span><div id="m-leads"></div></div>
-        <div class="span2 m-body-wrap">
+        <p class="m-ro" id="m-ro" hidden></p>
+      <div class="m-layout">
+        <div class="m-side fgrid">
+          <label class="span2">Title<input id="m-title" placeholder="e.g. Campaign 2 scoping call" autocomplete="off"></label>
+          <label>Type<select id="m-kind"><option>Meeting</option><option>Call</option><option>Site visit</option><option>Conference</option><option>Note</option></select></label>
+          <label>Organisation<input id="m-org" list="dl-orgs" autocomplete="off"></label>
+          <label>Date<input type="date" id="m-date"></label>
+          <label>Time<input type="time" id="m-time"></label>
+          <label class="span2">Who was there<input id="m-att" placeholder="Names or roles, theirs and ours" autocomplete="off"></label>
+          <div class="span2"><span class="flabel">Linked leads</span><div id="m-leads"></div></div>
+          <div class="span2"><span class="flabel">Actions from this meeting</span><div id="m-acts"></div></div>
+        </div>
+        <div class="m-main">
           <div class="m-bar"><label for="m-body" style="margin:0">Notes</label><span class="muted" id="m-count" style="font-size:12.5px"></span><button type="button" class="btn" id="m-dict" aria-pressed="false"><span>Dictate</span></button></div>
           <textarea id="m-body" placeholder="Paste from OneNote, type, or dictate. Leave empty to log an upcoming meeting and add notes after."></textarea>
         </div>
@@ -1350,7 +1391,7 @@ function blankLead() {
   const now = new Date().toISOString();
   return { id: uid(), opportunity: '', oppId: '', company: '', type: '', sector: '', value: 0, startDate: '', closeDate: '', nda: false, priority: '',
            group: '', contact: '', contactId: '', role: '', email: '', website: '', source: '', fit: 3,
-           stage: STAGES[0].id, status: '', plannerId: '', targetFlux: '', irrHours: 0, techLead: '', projectSize: '', logo: '', tags: [], rank: 0, team: '', goal: '', checklist: '', checkDone: '', duration: '', effort: '', effortDone: '', effortLeft: '', pct: '', sprint: '', milestone: '', nextAction: '', nextDate: '', nextOwner: '', owner: '', notes: '', activity: [], created: now, updated: now };
+           stage: STAGES[0].id, status: '', plannerId: '', targetFlux: '', irrHours: 0, techLead: '', projectSize: '', actions: [], logo: '', tags: [], rank: 0, team: '', goal: '', checklist: '', checkDone: '', duration: '', effort: '', effortDone: '', effortLeft: '', pct: '', sprint: '', milestone: '', nextAction: '', nextDate: '', nextOwner: '', owner: '', notes: '', activity: [], created: now, updated: now };
 }
 function splitTags(v) { return [...new Set(String(v || '').split(/[;,]/).map(x => x.trim()).filter(Boolean))]; }
 function parseHours(v) { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '').replace(/[^\d.]/g, '')); return isFinite(n) && n > 0 ? Math.round(n * 10) / 10 : 0; }
@@ -1359,6 +1400,18 @@ function tagClass(t) { const k = t.toLowerCase(); if (k in LABEL_COLOURS) return
 const tagsHtml = tags => tags.length ? `<div class="ltags">${tags.map(t => `<span class="ltag ${tagClass(t)}">${esc(t)}</span>`).join('')}</div>` : '';
 function boardOrder(list) { const base = sortLeads(list, 'next', 1); return base.map((l, i) => [l, i]).sort((a, b) => (a[0].rank || 1e15 + a[1]) - (b[0].rank || 1e15 + b[1])).map(x => x[0]); }
 const hrsFmt = n => (Math.round(n * 10) / 10).toLocaleString('en-GB');
+
+/* ---------- lead actions (several per lead; nextAction/nextDate/nextOwner mirror the earliest open one) ---------- */
+const actId = () => 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const openActs = l => (l.actions || []).filter(a => !a.done).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || (a.at || '').localeCompare(b.at || ''));
+function syncNext(l) { const a = openActs(l)[0]; l.nextAction = a ? a.text : ''; l.nextDate = a ? a.due : ''; l.nextOwner = a ? a.owner : ''; return l; }
+function normaliseActions(l) {
+  if (!Array.isArray(l.actions) || (!l.actions.length && l.nextAction)) l.actions = l.nextAction ? [{ id: actId(), text: l.nextAction, due: l.nextDate || '', owner: l.nextOwner || '', done: false, doneAt: '', by: '', at: l.updated || '', meetingId: '' }] : [];
+  l.actions = l.actions.filter(a => a && String(a.text || '').trim()).map(a => ({ id: a.id || actId(), text: String(a.text).trim(), due: /^\d{4}-\d{2}-\d{2}$/.test(a.due || '') ? a.due : '', owner: a.owner || '', done: !!a.done, doneAt: a.doneAt || '', by: a.by || '', at: a.at || '', meetingId: a.meetingId || '' }));
+  return syncNext(l);
+}
+const moreActs = l => { const n = openActs(l).length; return n > 1 ? `<span class="more-acts">+${n - 1} more</span>` : ''; };
+
 function normalise(raw) {
   const b = blankLead();
   const l = Object.assign(b, raw || {});
@@ -1381,6 +1434,7 @@ function normalise(raw) {
   l.nda = l.nda === true || /^(yes|y|true|1)$/i.test(String(l.nda));
   if (!l.sector && l.group) { const hit = CFG.sectors.find(x => x.toLowerCase() === l.group.toLowerCase()); if (hit) l.sector = hit; }
   if (l.type && !CFG.types.some(t => t.label === l.type)) { const hit = CFG.types.find(t => t.label.toLowerCase() === l.type.toLowerCase() || t.code.toLowerCase() === l.type.toLowerCase()); l.type = hit ? hit.label : l.type; }
+  normaliseActions(l);
   return l;
 }
 
@@ -1452,27 +1506,13 @@ async function createFirebaseStore(cfg, onSignedIn, onSignedOut, onError) {
       }
     };
   };
-  // meeting notes: two queries, because private notes are readable by their author only
-  const makeMeetingsColl = () => {
-    const base = makeColl('meetings'); let un = [];
-    return Object.assign({}, base, {
-      subscribe(fn) {
-        this.unsubscribe();
-        const col = fsM.collection(db, 'meetings'), parts = [new Map(), new Map()];
-        const emit = () => fn([...new Map([...parts[0], ...parts[1]]).values()]);
-        [fsM.query(col, fsM.where('visibility', '==', 'team')), fsM.query(col, fsM.where('by', '==', store.user))].forEach((q, i) =>
-          un.push(fsM.onSnapshot(q, snap => { parts[i] = new Map(snap.docs.map(d => [d.id, d.data()])); emit(); }, err => onError(err, 'meetings'))));
-      },
-      unsubscribe() { un.forEach(u => u()); un = []; }
-    });
-  };
   const store = Object.assign(makeColl('leads'), {
     mode: 'sync', user: '',
     contacts: makeColl('contacts'),
     briefings: makeColl('briefings'),
     partners: makeColl('partnerships'),
     feedback: makeColl('feedback'),
-    meetings: makeMeetingsColl(),
+    meetings: makeColl('meetings'),
     async signIn(email, pass) { await authM.signInWithEmailAndPassword(auth, email, pass); },
     async signOut() { store.unsubscribe(); store.contacts.unsubscribe(); store.briefings.unsubscribe(); store.partners.unsubscribe(); store.feedback.unsubscribe(); store.meetings.unsubscribe(); await authM.signOut(auth); }
   });
@@ -2129,7 +2169,7 @@ function rowHtml(l) {
     `<td class="hide-sm">${pillHtml(l)}<div class="sub">${l.status ? esc(l.status) : stageOf(l.stage).prob + '% probability'}</div></td>` +
     `<td>${l.value ? `<span class="money">${money(l.value)}</span><div class="sub">${money(weightedOf(l))} weighted</div>` : '<span class="muted">Not set</span>'}</td>` +
     `<td class="hide-sm">${l.closeDate ? esc(shortMonth(l.closeDate)) : '<span class="muted">–</span>'}</td>` +
-    `<td><div class="nact"><span class="nact-t">${l.nextAction ? esc(l.nextAction) : '<span class="muted">Not set</span>'}</span>` +
+    `<td><div class="nact"><span class="nact-t">${l.nextAction ? esc(l.nextAction) + moreActs(l) : '<span class="muted">Not set</span>'}</span>` +
       (l.nextDate ? `<span class="nact-d ${b}" title="Due date">${esc(dueFmt.format(parseYmd(l.nextDate)))}</span>` : '') + `</div>` +
       ((rel => rel || l.nextOwner ? `<div class="due ${b}">${esc([rel, l.nextOwner].filter(Boolean).join(' · '))}</div>` : '')(l.nextDate && diffDays(l.nextDate, today()) <= 1 ? fmtDue(l) : '')) + `</td>` +
     `<td class="hide-sm">${ownerHtml(l.owner)}</td></tr>`;
@@ -2206,7 +2246,7 @@ function renderHome(host) {
   const fu = open.slice().sort((a, b) => (a.nextDate || '9999').localeCompare(b.nextDate || '9999') || oppTitle(a).localeCompare(oppTitle(b))).slice(0, 7);
   const fuRows = fu.map(l => { const b = bucket(l); return `<tr data-id="${esc(l.id)}">
       <td><div class="withlogo">${logoHtml(l, 28)}<div><button type="button" class="co" data-open="${esc(l.id)}">${esc(oppTitle(l))}</button><div class="sub">${esc(l.company !== oppTitle(l) ? l.company : (l.sector || ''))}</div><div class="sub only-sm">${l.nextAction ? esc(l.nextAction) : 'Set a next action'}</div></div></div></td>
-      <td class="hide-sm">${l.nextAction ? esc(l.nextAction) : '<span class="muted">Set a next action</span>'}${l.nextOwner ? `<div class="sub">${esc(l.nextOwner)}</div>` : ''}</td>
+      <td class="hide-sm">${l.nextAction ? esc(l.nextAction) + moreActs(l) : '<span class="muted">Set a next action</span>'}${l.nextOwner ? `<div class="sub">${esc(l.nextOwner)}</div>` : ''}</td>
       <td>${l.nextDate ? `<span class="chip ${b}">${esc(fmtDue(l))}</span>` : '<span class="chip none">No date</span>'}</td>
       <td class="hide-sm">${l.value ? `<span class="money">${moneyC(l.value)}</span>` : '<span class="muted">–</span>'}</td></tr>`; }).join('');
   const fuTable = fu.length ? `<div class="tablewrap"><table style="min-width:0"><colgroup><col style="width:33%"><col style="width:31%" class="hide-sm"><col style="width:19%"><col style="width:17%" class="hide-sm"></colgroup>
@@ -2681,7 +2721,7 @@ function renderBoard(host, list) {
         const b = bucket(l);
         return `<div class="card" draggable="true" data-id="${esc(l.id)}"><div class="cardtop">${logoHtml(l, 30)}<div><button type="button" class="co" data-open="${esc(l.id)}">${esc(oppTitle(l))}</button>` +
           `<div class="sub">${esc([l.company !== oppTitle(l) ? l.company : '', l.sector].filter(Boolean).join(' · '))}</div></div></div>` +
-          (l.nextAction ? `<div style="margin-top:6px">${esc(l.nextAction)}</div>` : '') +
+          (l.nextAction ? `<div style="margin-top:6px">${esc(l.nextAction)}${moreActs(l)}</div>` : '') +
           (l.techLead ? `<div class="team">Tech lead: ${esc(l.techLead)}</div>` : '') + salesChips(l) +
           `<div class="val"><span class="money">${l.value ? moneyC(l.value) : ''}</span><span class="sub">${l.closeDate ? 'Close ' + esc(shortMonth(l.closeDate)) : ''}</span></div>` +
           `<div class="meta">${l.nextDate ? `<span class="chip ${b}">${esc(fmtDue(l))}</span>` : '<span></span>'}${l.priority ? `<span class="prio ${esc(l.priority)}">${esc(l.priority)}</span>` : fitHtml(l.fit)}</div></div>`;
@@ -2707,6 +2747,41 @@ function fillSelects() {
   $('#f-priority').innerHTML = '<option value="">Not set</option>' + CFG.priorities.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('');
   $('#dl-sources').innerHTML = CFG.sources.map(x => `<option value="${esc(x)}">`).join('');
 }
+
+function renderActs() {
+  const l = state.editing; if (!l) return;
+  const opts = (cur) => '<option value="">Same as owner</option>' + [...new Set([...CFG.owners, ...state.leads.map(x => x.owner).filter(Boolean), cur].filter(Boolean))].map(o => `<option${o === cur ? ' selected' : ''}>${esc(o)}</option>`).join('');
+  const open = openActs(l), done = (l.actions || []).filter(a => a.done).sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || ''));
+  const t = today();
+  $('#f-actions').innerHTML = open.length ? open.map(a => `<div class="act ${a.due && a.due < t ? 'late' : a.due === t ? 'today' : ''}" data-aid="${esc(a.id)}">
+      <label class="act-chk" title="Mark done"><input type="checkbox" data-actdone aria-label="Mark done"></label>
+      <div class="act-f"><input class="act-t" value="${esc(a.text)}" aria-label="Action">
+        <div class="act-row"><input type="date" class="act-d" value="${esc(a.due)}" aria-label="Due date"><select class="act-o" aria-label="Action owner">${opts(a.owner)}</select>${a.meetingId ? `<button type="button" class="act-src" data-mopen="${esc(a.meetingId)}">From a meeting</button>` : ''}</div></div>
+      <button type="button" class="act-x" data-actrm="${esc(a.id)}" aria-label="Remove action">Remove</button></div>`).join('') : '<p class="muted acts-empty">No open actions.</p>';
+  const dd = $('#f-actdone'); dd.hidden = !done.length;
+  dd.querySelector('summary').textContent = `Done (${done.length})`;
+  dd.querySelector('div').innerHTML = done.map(a => `<label class="act-donerow"><input type="checkbox" checked data-actundo="${esc(a.id)}" aria-label="Mark not done"><span>${esc(a.text)}<small>${a.doneAt ? 'Done ' + esc(new Date(a.doneAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) : ''}${a.owner ? ' · ' + esc(a.owner) : ''}</small></span></label>`).join('');
+  $('#f-nextowner').innerHTML = opts('');
+}
+function readActs() {
+  const l = state.editing; if (!l) return [];
+  const byId = new Map((l.actions || []).map(a => [a.id, Object.assign({}, a)]));
+  document.querySelectorAll('#f-actions .act').forEach(row => {
+    const a = byId.get(row.dataset.aid); if (!a) return;
+    a.text = row.querySelector('.act-t').value.trim() || a.text; a.due = row.querySelector('.act-d').value; a.owner = row.querySelector('.act-o').value;
+    if (row.querySelector('[data-actdone]').checked && !a.done) { a.done = true; a.doneAt = new Date().toISOString(); }
+  });
+  const out = [...byId.values()];
+  const txt = $('#f-next').value.trim();
+  if (txt) { out.push({ id: actId(), text: txt, due: $('#f-date').value, owner: $('#f-nextowner').value, done: false, doneAt: '', by: who(), at: new Date().toISOString(), meetingId: '' }); $('#f-next').value = ''; $('#f-date').value = ''; }
+  return out;
+}
+function addActFromInputs() {
+  if (!state.editing) return;
+  if (!$('#f-next').value.trim()) { $('#f-next').focus(); return; }
+  state.editing.actions = readActs(); renderActs(); $('#f-next').focus();
+}
+
 function ownerOptions(current, nextCurrent) {
   const owners = [...new Set([...CFG.owners, ...state.leads.map(l => l.owner).filter(Boolean), ...state.leads.map(l => l.nextOwner).filter(Boolean), current, nextCurrent].filter(Boolean))];
   const opts = owners.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
@@ -2748,7 +2823,7 @@ function openDrawer(id) {
   $('#f-contact').value = l.contact; $('#f-role').value = l.role; $('#f-email').value = l.email; $('#f-website').value = l.website;
   state.logoAtOpen = l.logo || '';
   syncLogoPreview();
-  $('#f-next').value = l.nextAction; $('#f-date').value = l.nextDate; $('#f-nextowner').value = l.nextOwner;
+  $('#f-next').value = ''; $('#f-date').value = ''; $('#f-nextowner').value = ''; state.actsAtOpen = JSON.parse(JSON.stringify(l.actions || [])); renderActs();
   $('#f-notes').value = l.notes; $('#f-log').value = '';
   $('#dl-contacts').innerHTML = state.contacts.filter(c => cName(c)).map(c => `<option value="${esc(contactLabel(c))}">`).join('');
   $('#dl-orgs').innerHTML = [...new Set(state.contacts.map(x => x.company).concat(state.leads.map(x => x.company)).filter(Boolean))].sort().map(o => `<option value="${esc(o)}">`).join('');
@@ -2804,11 +2879,12 @@ async function saveForm(e) {
     startDate: $('#f-start').value, closeDate: $('#f-close').value, priority: $('#f-priority').value, nda: $('#f-nda').value === 'yes',
     source: $('#f-source').value.trim(), status: $('#f-status').value.trim(), contact: $('#f-contact').value.trim(), role: $('#f-role').value.trim(), email: $('#f-email').value.trim(),
     website: $('#f-website').value.trim(), stage: $('#f-stage').value, fit: parseInt($('#f-fit').value, 10) || 3,
-    owner: $('#f-owner').value, techLead: $('#f-tech').value, projectSize: $('#f-type').value === 'Research/Project' ? $('#f-size').value : (state.editing.projectSize || ''), nextAction: $('#f-next').value.trim(), nextDate: $('#f-date').value, nextOwner: $('#f-nextowner').value,
+    owner: $('#f-owner').value, techLead: $('#f-tech').value, projectSize: $('#f-type').value === 'Research/Project' ? $('#f-size').value : (state.editing.projectSize || ''), actions: readActs(),
     notes: $('#f-notes').value.trim(), targetFlux: $('#f-flux').value.trim(), irrHours: parseHours($('#f-hours').value),
     tags: splitTags($('#f-tags').value), team: $('#f-team').value.trim(), goal: $('#f-goal').value.trim(), checklist: $('#f-checklist').value.trim(), checkDone: $('#f-checkdone').value.trim(), pct: $('#f-pct').value.trim(), duration: $('#f-duration').value.trim(), effort: $('#f-effort').value.trim(), effortDone: $('#f-effortdone').value.trim(), effortLeft: $('#f-effortleft').value.trim(), sprint: $('#f-sprint').value.trim(), milestone: $('#f-milestone').value.trim()
   });
   { const sl = readSales(l); l.req = sl.req; l.feas = sl.feas; l.quote = sl.quote; }
+  syncNext(l);
   if (!l.oppId) l.oppId = nextOppId(l, state.leads.filter(x => x.id !== l.id).map(x => x.oppId));
   const now = new Date().toISOString();
   l.activity = (prev ? prev.activity : []).slice();
@@ -2816,6 +2892,7 @@ async function saveForm(e) {
   else {
     if (prev.stage !== l.stage) l.activity.push({ at: now, by: who(), text: 'Moved to ' + stageOf(l.stage).label });
     if (prev.value !== l.value) l.activity.push({ at: now, by: who(), text: `Value changed to ${money(l.value)}` });
+    { const pa = new Map((state.actsAtOpen || []).map(a => [a.id, a])); l.actions.forEach(a => { const p = pa.get(a.id); if (!p) l.activity.push({ at: now, by: who(), text: 'Action added: ' + a.text }); else if (!p.done && a.done) l.activity.push({ at: now, by: who(), text: 'Done: ' + a.text }); }); }
     if ((state.logoAtOpen || '') !== (l.logo || '')) l.activity.push({ at: now, by: who(), text: l.logo ? 'Logo uploaded' : 'Uploaded logo removed' });
     if ((prev.projectSize || '') !== (l.projectSize || '')) l.activity.push({ at: now, by: who(), text: l.projectSize ? `Project size set to ${l.projectSize}` : 'Project size cleared' });
     if ((prev.techLead || '') !== l.techLead) l.activity.push({ at: now, by: who(), text: l.techLead ? `Technical lead set to ${l.techLead}` : 'Technical lead removed' });
@@ -2953,6 +3030,7 @@ function rowsToLeads(rows) {
     l.email = get(r, 'email'); l.website = get(r, 'website'); l.source = get(r, 'source') || 'Import';
     { const z = get(r, 'projectSize').toLowerCase(); l.projectSize = ['Small', 'Medium', 'Large'].find(x => x.toLowerCase() === z) || ''; }
     l.owner = get(r, 'owner'); l.techLead = get(r, 'techLead'); l.nextAction = get(r, 'nextAction'); l.nextDate = parseDateCell(get(r, 'nextDate'));
+    if (Array.isArray(l.actions) && l.nextAction && !l.actions.some(a => !a.done && a.text === l.nextAction)) l.actions.push({ id: actId(), text: l.nextAction, due: l.nextDate, owner: l.nextOwner || '', done: false, doneAt: '', by: who(), at: new Date().toISOString(), meetingId: '' });
     l.notes = get(r, 'notes');
     const fit = parseInt(get(r, 'fit'), 10); l.fit = fit >= 1 && fit <= 5 ? fit : 3;
     const st = get(r, 'stage').toLowerCase().replace(/\(\d+%\)/g, '').replace(/[()]/g, '').replace(/\s+/g, ' ').trim(); const hit = STAGES.find(s => s.label.toLowerCase().replace(/[()]/g, '') === st || s.id === st) || STAGES.find(s => s.id === STAGE_ALIASES[st]);
@@ -3711,14 +3789,14 @@ function bindProposal() {
 
 /* ---------- meetings & notes ---------- */
 const M_KINDS = ['Meeting', 'Call', 'Site visit', 'Conference', 'Note'];
-function blankMeeting() { const now = new Date().toISOString(); return { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: '', kind: 'Meeting', date: today(), time: '', org: '', leadIds: [], attendees: '', body: '', visibility: 'private', by: '', created: now, updated: now, updatedBy: '' }; }
+function blankMeeting() { const now = new Date().toISOString(); return { id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: '', kind: 'Meeting', date: today(), time: '', org: '', leadIds: [], attendees: '', body: '', visibility: 'team', by: '', created: now, updated: now, updatedBy: '' }; }
 function normaliseMeeting(raw) {
   const m = Object.assign(blankMeeting(), raw || {});
   ['title', 'kind', 'date', 'time', 'org', 'attendees', 'body', 'by', 'updatedBy'].forEach(k => m[k] = m[k] == null ? '' : String(m[k]));
   if (!M_KINDS.includes(m.kind)) m.kind = 'Meeting';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(m.date)) m.date = '';
   m.leadIds = (Array.isArray(m.leadIds) ? m.leadIds : []).map(String);
-  m.visibility = m.visibility === 'team' ? 'team' : 'private';
+  m.visibility = 'team';
   return m;
 }
 const mHasNotes = m => !!m.body.trim();
@@ -3734,7 +3812,7 @@ function mCard(m) {
   const d = mDay(m.date), st = mHasNotes(m) ? '' : mUpcoming(m) ? '<span class="mst up">Upcoming</span>' : mNeedsNotes(m) ? '<span class="mst need">Needs notes</span>' : '';
   return `<article class="mcard" data-mid="${esc(m.id)}">
     <div class="mdate" aria-hidden="true"><b>${d ? d.getDate() : '–'}</b><span>${d ? d.toLocaleDateString('en-GB', { month: 'short' }) : ''}</span></div>
-    <div class="mmain"><div class="mtop"><button type="button" class="co" data-mopen="${esc(m.id)}">${esc(m.title || m.org || 'Untitled')}</button>${st}${m.visibility === 'private' ? '<span class="mst priv">Only me</span>' : ''}</div>
+    <div class="mmain"><div class="mtop"><button type="button" class="co" data-mopen="${esc(m.id)}">${esc(m.title || m.org || 'Untitled')}</button>${st}</div>
       <div class="sub">${esc([m.kind, m.org, mDateText(m)].filter(Boolean).join(' · '))}</div>
       ${m.leadIds.length ? `<div class="mchips">${mLeadChips(m)}</div>` : ''}
       ${mHasNotes(m) ? `<p class="msnip">${esc(m.body.slice(0, 420))}</p>` : ''}
@@ -3769,7 +3847,7 @@ function renderMeetings(host) {
     ${list.length ? '' : '<div class="empty"><h2>No notes match</h2><p>Try a different search.</p></div>'}`;
 }
 function mLeadPicker(org, chosen) {
-  const k = orgKey(org), set = new Set(chosen);
+  const k = orgKey(org), set = new Set(chosen); state.mOrgShown = k;
   const atOrg = k ? state.leads.filter(l => orgKey(l.company) === k) : [];
   const extra = [...set].map(id => state.leads.find(l => l.id === id)).filter(l => l && !atOrg.includes(l));
   const rows = atOrg.concat(extra);
@@ -3786,12 +3864,11 @@ function openMeeting(id, preset) {
   $('#m-title-h').textContent = state.misNew ? 'New meeting note' : (m.title || m.org || 'Meeting note');
   $('#m-title').value = m.title; $('#m-kind').value = m.kind; $('#m-date').value = m.date; $('#m-time').value = m.time;
   $('#m-org').value = m.org; $('#m-att').value = m.attendees; $('#m-body').value = m.body;
-  document.querySelectorAll('#m-vis input').forEach(x => x.checked = x.value === m.visibility);
   const ro = !state.misNew && !mMine(m); state.mreadonly = ro;
   $('#m-ro').hidden = !ro; $('#m-ro').textContent = ro ? `Written by ${personName(m.by)}. Only they can change it.` : '';
   $('#meeting-form').querySelectorAll('input,select,textarea').forEach(x => x.disabled = ro);
-  $('#m-vis').hidden = ro; $('#m-dict').hidden = ro; $('#meeting-form button[type=submit]').hidden = ro;
-  mLeadPicker(m.org, m.leadIds); mGrow(); mCount();
+  $('#m-dict').hidden = ro; $('#meeting-form button[type=submit]').hidden = ro;
+  mLeadPicker(m.org, m.leadIds); mGrow(); mCount(); state.mpending = []; mActsHtml();
   $('#m-meta').textContent = state.misNew ? '' : `Added ${new Date(m.created).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}${m.by ? ' by ' + personName(m.by) : ''}. Last updated ${rel(m.updated)}${m.updatedBy ? ' by ' + personName(m.updatedBy) : ''}.`;
   $('#m-delete').hidden = state.misNew || ro;
   $('#dl-orgs').innerHTML = [...new Set(state.contacts.map(x => x.company).concat(state.leads.map(x => x.company), state.partners.map(x => x.org), state.meetings.map(x => x.org)).filter(Boolean))].sort().map(o => `<option value="${esc(o)}">`).join('');
@@ -3799,6 +3876,47 @@ function openMeeting(id, preset) {
   const d = $('#mdrawer'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); d.querySelector('.dr-body').scrollTop = 0;
   setTimeout(() => { if (!d.contains(document.activeElement)) (m.title ? $('#m-body') : $('#m-title')).focus(); }, 30);
 }
+
+// actions raised in a meeting live on the linked lead's action list
+function mActsHtml() {
+  const m = state.mediting; if (!m) return;
+  const chosen = [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value);
+  const leads = chosen.map(id => state.leads.find(l => l.id === id)).filter(Boolean);
+  const existing = state.misNew ? [] : state.leads.flatMap(l => (l.actions || []).filter(a => a.meetingId === m.id).map(a => ({ a, l })));
+  const owners = [...new Set([...CFG.owners, ...state.leads.map(x => x.owner).filter(Boolean)])];
+  const row = (a, l, pending) => `<div class="mact${a.done ? ' done' : ''}"><label><input type="checkbox" ${a.done ? 'checked' : ''} ${pending ? `data-mpend-rm="${esc(a.id)}"` : `data-mact-done="${esc(l.id)}|${esc(a.id)}"`} aria-label="${pending ? 'Remove' : 'Mark done'}"></label>
+    <div><b>${esc(a.text)}</b><small>${esc([oppTitle(l), a.due ? 'due ' + dateFmt.format(parseYmd(a.due)) : 'no date', a.owner || l.owner].filter(Boolean).join(' · '))}${pending ? ' · added when you save' : ''}</small></div></div>`;
+  $('#m-acts').innerHTML = existing.map(x => row(x.a, x.l, false)).join('') + state.mpending.map(p => row(p, state.leads.find(l => l.id === p.leadId) || {}, true)).join('') +
+    (leads.length ? `<div class="mact-add"><input id="ma-text" placeholder="Add an action from this meeting" autocomplete="off" aria-label="New action">
+      <div class="act-add-row">${leads.length > 1 ? `<select id="ma-lead" aria-label="Lead">${leads.map(l => `<option value="${esc(l.id)}">${esc(oppTitle(l))}</option>`).join('')}</select>` : `<input type="hidden" id="ma-lead" value="${esc(leads[0].id)}">`}
+      <input type="date" id="ma-due" aria-label="Due date"><select id="ma-owner" aria-label="Action owner"><option value="">Lead owner</option>${owners.map(o => `<option>${esc(o)}</option>`).join('')}</select><button type="button" class="btn" id="ma-add">Add action</button></div></div>`
+      : '<p class="muted" style="margin:0;font-size:13px">Link a lead to add actions. They appear on the lead\'s action list.</p>');
+}
+async function mWriteAction(leadId, act) {
+  const cur = state.leads.find(l => l.id === leadId); if (!cur) return;
+  const l = normalise(JSON.parse(JSON.stringify(cur))), now = new Date().toISOString();
+  l.actions.push(act); syncNext(l);
+  l.activity = (l.activity || []).concat({ at: now, by: who(), text: 'Action added from a meeting: ' + act.text });
+  l.updated = now; await store.save(l);
+}
+async function mAddAction() {
+  const m = state.mediting, text = ($('#ma-text').value || '').trim(); if (!m) return;
+  if (!text) { $('#ma-text').focus(); return; }
+  const act = { id: actId(), text, due: $('#ma-due').value, owner: $('#ma-owner').value, done: false, doneAt: '', by: who(), at: new Date().toISOString(), meetingId: m.id };
+  const leadId = $('#ma-lead').value;
+  if (state.misNew) { state.mpending.push(Object.assign(act, { leadId })); mActsHtml(); $('#ma-text').focus(); return; }
+  try { await mWriteAction(leadId, act); toast('Action added to the lead'); mActsHtml(); $('#ma-text') && $('#ma-text').focus(); }
+  catch (err) { toast('Could not add the action: ' + (err.message || err)); }
+}
+async function mToggleDone(key, done) {
+  const [leadId, aid] = key.split('|'), cur = state.leads.find(l => l.id === leadId); if (!cur) return;
+  const l = normalise(JSON.parse(JSON.stringify(cur))), a = l.actions.find(x => x.id === aid); if (!a) return;
+  const now = new Date().toISOString(); a.done = done; a.doneAt = done ? now : ''; syncNext(l);
+  if (done) l.activity = (l.activity || []).concat({ at: now, by: who(), text: 'Done: ' + a.text });
+  l.updated = now;
+  try { await store.save(l); } catch (err) { toast('Could not update: ' + (err.message || err)); }
+}
+
 function closeMeeting() {
   mDictStop();
   const d = $('#mdrawer'); d.classList.remove('open'); d.setAttribute('aria-hidden', 'true');
@@ -3813,13 +3931,18 @@ async function saveMeeting(e) {
   if (state.mreadonly) return;
   const m = Object.assign({}, state.mediting, {
     title: $('#m-title').value.trim(), kind: $('#m-kind').value, date: $('#m-date').value, time: $('#m-time').value, org: $('#m-org').value.trim(),
-    visibility: ($('#m-vis input:checked') || {}).value === 'team' ? 'team' : 'private',
+    visibility: 'team',
     attendees: $('#m-att').value.trim(), body: $('#m-body').value.replace(/\s+$/, ''), leadIds: [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value)
   });
   if (!m.title && !m.org && !m.body.trim()) { $('#m-title').focus(); toast('Add a title, an organisation or some notes first'); return; }
   if (!m.title) m.title = (m.kind === 'Note' ? 'Note' : m.kind) + (m.org ? ' with ' + m.org : '');
   const now = new Date().toISOString(); m.updated = now; m.updatedBy = who(); if (state.misNew || !m.by) m.by = who();
-  try { await store.meetings.save(m); closeMeeting(); toast(mHasNotes(m) ? 'Notes saved' : 'Meeting saved. Add notes after it happens'); }
+  try {
+    await store.meetings.save(m);
+    const pend = (state.mpending || []).filter(p => m.leadIds.includes(p.leadId));
+    for (const p of pend) { const { leadId, ...act } = p; await mWriteAction(leadId, act); }
+    closeMeeting(); toast((mHasNotes(m) ? 'Notes saved' : 'Meeting saved. Add notes after it happens') + (pend.length ? `, ${plural(pend.length, 'action')} added to the lead` : ''));
+  }
   catch (err) { toast('Could not save: ' + (err.message || err)); }
 }
 async function deleteMeeting() {
@@ -3828,8 +3951,8 @@ async function deleteMeeting() {
   try { await store.meetings.remove(m.id); closeMeeting(); toast('Note deleted'); } catch (err) { toast('Could not delete: ' + (err.message || err)); }
 }
 function exportMeetings() {
-  const head = ['Date', 'Time', 'Type', 'Title', 'Organisation', 'Linked leads', 'Attendees', 'Notes', 'By', 'Visible to', 'Last updated'];
-  const rows = state.meetings.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(m => [m.date, m.time, m.kind, m.title, m.org, m.leadIds.map(id => { const l = state.leads.find(x => x.id === id); return l ? oppTitle(l) : ''; }).filter(Boolean).join('; '), m.attendees, m.body, personName(m.by), m.visibility === 'team' ? 'Whole team' : 'Only ' + personName(m.by), m.updated]);
+  const head = ['Date', 'Time', 'Type', 'Title', 'Organisation', 'Linked leads', 'Attendees', 'Notes', 'By', 'Last updated'];
+  const rows = state.meetings.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(m => [m.date, m.time, m.kind, m.title, m.org, m.leadIds.map(id => { const l = state.leads.find(x => x.id === id); return l ? oppTitle(l) : ''; }).filter(Boolean).join('; '), m.attendees, m.body, personName(m.by), m.updated]);
   download(`astral-meeting-notes-${today()}.csv`, [head].concat(rows).map(r => r.map(csvCell).join(',')).join('\r\n'));
 }
 // dictation (Chrome and Edge)
@@ -3866,7 +3989,7 @@ async function loadExampleMeetings() {
       body: 'Example notes.\n\n• Happy with campaign 1 data quality; want to repeat with 6 more samples.\n• Budget for campaign 2 approved in principle; formal sign-off in January.\n• Asked us for 2 date options in Q1 and a revised quote by end of month.\n• Concern: turnaround for post-irradiation examination. Agreed to share our PIE partner options.\n\nActions\n- Harriet: revised quote by 30th\n- Jiffin: send date options' },
     { title: 'Example: intro meeting at the Suppliers\' Event', kind: 'Conference', date: d(-5), org: te ? te.company : 'Tokamak Energy', leadIds: te ? [te.id] : [], attendees: 'Procurement manager' },
     { title: 'Example: framework pricing discussion', kind: 'Meeting', date: d(4), time: '14:00', org: te ? te.company : 'Tokamak Energy', leadIds: te ? [te.id] : [], attendees: 'Procurement manager, engineering lead' }
-  ].map((x, i) => normaliseMeeting(Object.assign(blankMeeting(), x, { by: who(), updatedBy: who(), visibility: i === 1 ? 'private' : 'team' })));
+  ].map((x, i) => normaliseMeeting(Object.assign(blankMeeting(), x, { by: who(), updatedBy: who() })));
   await store.meetings.saveMany(ex); toast('Example notes added');
 }
 function bindMeetings() {
@@ -3884,9 +4007,15 @@ function bindMeetings() {
   $('#m-close').addEventListener('click', closeMeeting);
   $('#m-delete').addEventListener('click', deleteMeeting);
   $('#m-dict').addEventListener('click', mDictToggle);
+  $('#m-acts').addEventListener('click', e => { if (e.target.closest('#ma-add')) mAddAction(); });
+  $('#m-acts').addEventListener('keydown', e => { if (e.target.id === 'ma-text' && e.key === 'Enter') { e.preventDefault(); mAddAction(); } });
+  $('#m-acts').addEventListener('change', e => { const d = e.target.dataset; if (d.mactDone) mToggleDone(d.mactDone, e.target.checked); else if (d.mpendRm) { state.mpending = state.mpending.filter(p => p.id !== d.mpendRm); mActsHtml(); } });
   $('#m-body').addEventListener('input', () => { mGrow(); mCount(); });
-  $('#m-org').addEventListener('change', () => mLeadPicker($('#m-org').value.trim(), [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value)));
-  $('#m-leads').addEventListener('change', e => { if (e.target.id === 'm-addlead' && e.target.value) mLeadPicker($('#m-org').value.trim(), [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value).concat(e.target.value)); });
+  let orgT = null;
+  const orgSync = () => { const o = $('#m-org').value.trim(); if (orgKey(o) === state.mOrgShown) return; mLeadPicker(o, [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value)); mActsHtml(); };
+  $('#m-org').addEventListener('input', () => { clearTimeout(orgT); orgT = setTimeout(orgSync, 250); });
+  $('#m-org').addEventListener('change', () => { clearTimeout(orgT); orgSync(); });
+  $('#m-leads').addEventListener('change', e => { if (e.target.id === 'm-addlead' && e.target.value) mLeadPicker($('#m-org').value.trim(), [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value).concat(e.target.value)); mActsHtml(); });
   $('#mdrawer').addEventListener('click', e => { const l = e.target.closest('[data-open]'); if (l) { const id = l.dataset.open; closeMeeting(); openDrawer(id); } });
   // from the lead drawer and the partnership drawer
   document.addEventListener('click', e => {
@@ -3900,6 +4029,7 @@ function bindMeetings() {
   $('#scrim').addEventListener('click', () => { if ($('#mdrawer').classList.contains('open')) closeMeeting(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#mdrawer').classList.contains('open')) { e.stopImmediatePropagation(); closeMeeting(); } }, true);
 }
+function mLeadsChanged() { if ($('#mdrawer') && $('#mdrawer').classList.contains('open') && state.mediting && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#m-acts'))) mActsHtml(); }
 function onMeetings(arr) {
   state.meetings = arr.map(normaliseMeeting);
   const nb = $('#nb-mtg'); if (nb) { const n = state.meetings.filter(mNeedsNotes).length; nb.hidden = !n; nb.textContent = n; }
@@ -4110,11 +4240,14 @@ function bindUI() {
   $('#dr-cancel').addEventListener('click', closeDrawer);
   $('#scrim').addEventListener('click', closeDrawer);
   $('#btn-delete').addEventListener('click', deleteLead);
-  $('#btn-done').addEventListener('click', () => {
-    const cur = $('#f-next').value.trim();
-    if (cur && !$('#f-log').value.trim()) $('#f-log').value = 'Done: ' + cur;
-    $('#f-next').value = ''; $('#f-date').value = ''; $('#f-next').focus();
+  $('#btn-addact').addEventListener('click', addActFromInputs);
+  $('#f-next').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addActFromInputs(); } });
+  $('#f-actions').addEventListener('click', e => {
+    const rm = e.target.closest('[data-actrm]'); if (!rm || !state.editing) return;
+    state.editing.actions = readActs().filter(a => a.id !== rm.dataset.actrm); renderActs();
   });
+  $('#f-actions').addEventListener('change', e => { if (e.target.matches('[data-actdone]') && state.editing) { state.editing.actions = readActs(); renderActs(); } });
+  $('#f-actdone').addEventListener('change', e => { if (e.target.matches('[data-actundo]') && state.editing) { const a = state.editing.actions.find(x => x.id === e.target.dataset.actundo); if (a) { a.done = false; a.doneAt = ''; } renderActs(); } });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if ($('#cdrawer').classList.contains('open')) closeContact();
@@ -4144,7 +4277,7 @@ function setUser(email) {
   $('#m-signout').hidden = !email; $('#m-sep').hidden = !email;
 }
 function onBriefings(arr) { state.newsBlocked = false; state.briefings = arr.filter(b => b && b.date).sort((a, b) => (b.date + (b.kind === 'weekly' ? 'b' : 'a')).localeCompare(a.date + (a.kind === 'weekly' ? 'b' : 'a'))); render(); }
-function onData(arr) { state.leads = arr.map(normalise); render(); }
+function onData(arr) { state.leads = arr.map(normalise); render(); mLeadsChanged(); }
 function onContacts(arr) { state.contacts = arr.map(normaliseContact); render(); if (state.cediting && $('#cdrawer').classList.contains('open')) {} }
 
 async function start() {
