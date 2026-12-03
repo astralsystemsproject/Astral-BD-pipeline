@@ -223,7 +223,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* ---------- pipeline strip (orbit line) ---------- */
 .beamcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px 14px 14px;overflow-x:auto;margin-bottom:16px}
-.beam{position:relative;display:grid;grid-template-columns:repeat(8,1fr);min-width:680px}
+.beam{position:relative;display:grid;grid-template-columns:repeat(8,1fr);min-width:680px;overflow-x:clip;overflow-y:visible}
+#beamcard{scrollbar-width:none}#beamcard::-webkit-scrollbar{display:none}
 .beam::before{content:'';position:absolute;left:var(--bl,6.25%);right:var(--br,6.25%);bottom:23px;height:4px;border-radius:2px;background:var(--sky)}
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:8px 4px 0;border-radius:12px;cursor:pointer}
 .stage:hover{background:var(--hover)}
