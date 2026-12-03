@@ -973,7 +973,6 @@ body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
 @keyframes axDrop{0%{transform:scale(1.03)}100%{transform:none}}
 @media (prefers-reduced-motion:no-preference){
   .side::before{animation:axTwinkle 6s ease-in-out infinite}
-  .side .logo,.side .logo-mark{animation:axGlow 5s ease-in-out infinite}
   #view.ax-in>*{animation:axRise .45s cubic-bezier(.2,.8,.2,1) both}
   #view.ax-in>*:nth-child(2){animation-delay:.05s}#view.ax-in>*:nth-child(3){animation-delay:.1s}#view.ax-in>*:nth-child(4){animation-delay:.15s}#view.ax-in>*:nth-child(n+5){animation-delay:.2s}
   #view.ax-in .kpis>*,#view.ax-in .tiles>*,#view.ax-in .pgrid>*{animation:axRise .5s cubic-bezier(.2,.8,.2,1) both}
@@ -995,7 +994,7 @@ body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
 /* ===== Astral theme, part 2: signature motion ===== */
 /* Astral core (home hero) */
 .core{position:relative;width:230px;height:230px;flex:none;perspective:700px;margin:-30px -6px -30px 0;pointer-events:none}
-.core .halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(176,124,255,.45),rgba(91,155,255,.18) 45%,transparent 70%);filter:blur(6px)}
+.core .halo{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,rgba(176,124,255,.42),rgba(91,155,255,.16) 45%,transparent 70%)}
 .core .sphere{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;
   background:radial-gradient(circle at 34% 28%,#fff 0%,#C9DBFF 14%,#6E86F0 42%,#3A3FB0 70%,#1A1D5A 100%);box-shadow:0 0 40px rgba(143,140,255,.65),inset -10px -14px 26px rgba(10,12,40,.55)}
 .core .star{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;fill:#0E1420}
@@ -1032,7 +1031,7 @@ body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
 @keyframes axR3{to{transform:rotateX(60deg) rotateY(30deg) rotateZ(360deg)}}
 @keyframes axCore{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes axHalo{0%,100%{opacity:.75}50%{opacity:1}}
-@keyframes axRun{from{background-position:-40% 0}to{background-position:140% 0}}
+@keyframes axRun{0%{transform:translateX(0);opacity:0}12%{opacity:1}86%{opacity:1}100%{transform:translateX(88%);opacity:0}}
 @keyframes axShine{from{background-position:120% 0}to{background-position:-20% 0}}
 @keyframes axBlob{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
 @media (prefers-reduced-motion:no-preference){
@@ -1044,8 +1043,8 @@ body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
   .ax-splash.out{animation:axOut .45s ease forwards}
   .nav-ind{transition:transform .38s cubic-bezier(.3,1.25,.5,1),height .3s,opacity .2s}
   /* light travelling along the pipeline line */
-  .beam::after{content:'';position:absolute;left:var(--bl,6.25%);right:var(--br,6.25%);bottom:21px;height:8px;border-radius:4px;pointer-events:none;z-index:0;
-    background:linear-gradient(90deg,transparent 0,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%,transparent 100%);background-size:35% 100%;background-repeat:no-repeat;filter:blur(1.5px);mix-blend-mode:screen;animation:axRun 3.2s cubic-bezier(.45,0,.2,1) infinite}
+  .beam::after{content:'';position:absolute;left:var(--bl,6.25%);right:var(--br,6.25%);bottom:21px;height:8px;pointer-events:none;z-index:0;will-change:transform,opacity;
+    background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(201,168,255,.5) 55%,transparent) 0 0/12% 100% no-repeat;animation:axRun 3.2s cubic-bezier(.45,0,.2,1) infinite}
   /* shine sweep */
   #page-title.ax-shine{background:linear-gradient(100deg,currentColor 40%,var(--astral-soft) 48%,var(--lilac) 52%,currentColor 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:axShine 1.1s .1s ease both}
   .btn.primary{position:relative;overflow:hidden}
@@ -1056,6 +1055,9 @@ body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
   .drawer.open .dr-body .fgrid>*:nth-child(n+2){animation-delay:.03s}.drawer.open .dr-body .fgrid>*:nth-child(n+4){animation-delay:.06s}.drawer.open .dr-body .fgrid>*:nth-child(n+6){animation-delay:.09s}.drawer.open .dr-body .fgrid>*:nth-child(n+9){animation-delay:.12s}
 }
 @media (max-width:760px){.core{display:none}}
+
+/* pause looping animations when nobody is looking */
+.ax-idle .side::before,.ax-idle .core *,.ax-idle .hero::after,.ax-idle .beam::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -4219,6 +4221,17 @@ window.addEventListener('resize', () => axNav());
   const s = document.createElement('div'); s.className = 'ax-splash'; s.innerHTML = AX_CORE + '<div class="word">ASTRAL SYSTEMS · BD</div>';
   document.body.appendChild(s);
   setTimeout(() => { s.classList.add('out'); setTimeout(() => s.remove(), 500); }, 1300);
+})();
+
+// pause the looping effects after a minute without activity, or when the window isn't in front
+(function axIdle() {
+  let t = null; const root = document.documentElement;
+  const wake = () => { root.classList.remove('ax-idle'); clearTimeout(t); t = setTimeout(() => root.classList.add('ax-idle'), 60000); };
+  ['pointermove', 'keydown', 'scroll', 'click'].forEach(ev => window.addEventListener(ev, wake, { passive: true, capture: true }));
+  window.addEventListener('blur', () => root.classList.add('ax-idle'));
+  window.addEventListener('focus', wake);
+  document.addEventListener('visibilitychange', () => document.hidden ? root.classList.add('ax-idle') : wake());
+  wake();
 })();
 
 /* ---------- example data ---------- */
