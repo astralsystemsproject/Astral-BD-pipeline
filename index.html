@@ -4154,8 +4154,8 @@ function bindMeetings() {
   document.addEventListener('click', e => {
     const n = e.target.closest('[data-mnew-lead]');
     if (n && !n.disabled) { const l = state.leads.find(x => x.id === n.dataset.mnewLead); closeDrawer(); openMeeting(null, l ? { org: l.company, leadIds: [l.id] } : {}); return; }
-    const mo = e.target.closest('#drawer [data-mopen], #pdrawer [data-mopen]');
-    if (mo) { e.stopPropagation(); const id = mo.dataset.mopen; if ($('#drawer').classList.contains('open')) closeDrawer(); if ($('#pdrawer').classList.contains('open')) closePartner(); openMeeting(id); }
+    const mo = !e.target.closest('.mchip') && e.target.closest('#drawer [data-mopen], #pdrawer [data-mopen], #drawer .mcard, #pdrawer .mcard');
+    if (mo) { e.stopPropagation(); const id = mo.dataset.mopen || mo.dataset.mid; if ($('#drawer').classList.contains('open')) closeDrawer(); if ($('#pdrawer').classList.contains('open')) closePartner(); openMeeting(id); }
     const pn = e.target.closest('[data-mnew-org]');
     if (pn) { const org = pn.dataset.mnewOrg; closePartner(); openMeeting(null, { org, leadIds: state.leads.filter(l => orgKey(l.company) === orgKey(org)).map(l => l.id) }); }
   }, true);
