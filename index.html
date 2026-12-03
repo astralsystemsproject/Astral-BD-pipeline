@@ -1058,6 +1058,49 @@ body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
 
 /* pause looping animations when nobody is looking */
 .ax-idle .side::before,.ax-idle .core *,.ax-idle .hero::after,.ax-idle .beam::after{animation-play-state:paused!important}
+/* prep agent */
+.m-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.m-tabs button{border:0;background:none;color:var(--ink-2);font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-bottom:2px solid transparent;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.m-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--sky)}
+.m-tabs .dot{width:7px;height:7px;border-radius:50%;background:var(--lilac,#b9a4ff)}
+[data-mpanel]{display:flex;flex-direction:column;gap:8px;flex:1}
+[data-mpanel][hidden]{display:none}
+[data-mpanel="prep"],[data-mpanel="ai"]{max-width:880px;gap:4px}
+.pa-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin:6px 0 6px}
+.pa-head h3{margin:0 0 2px;font-size:18px}.pa-head p{margin:0;font-size:13px}
+.pa-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pa-sec{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card);margin-bottom:8px}
+.pa-sec h4{margin:0 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pa-sec h4 span{text-transform:none;letter-spacing:0;font-weight:500;color:var(--ink-3)}
+.pa-list,.pa-hist,.pa-sugg,.pa-bul{margin:0;padding:0;list-style:none}
+.pa-list li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}.pa-list li:first-child{border-top:0}
+.pa-list small,.pa-hist small,.pa-sugg small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.pa-list li.over small{color:var(--alert)}
+.pa-list .pill{margin-left:6px}
+.pa-bul li{position:relative;padding:3px 0 3px 16px;font-size:14.5px;line-height:1.5}.pa-bul li::before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.pa-t{margin:0 0 6px}.pa-snip{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2);white-space:pre-line}
+.pa-full summary{cursor:pointer;color:var(--sky);font-size:13px;margin-top:8px}
+.pa-notes{white-space:pre-wrap;font-size:13.5px;line-height:1.55;max-height:420px;overflow:auto;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg-2,rgba(255,255,255,.03))}
+.pa-hist li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}.pa-hist li:first-child{border-top:0}
+.pa-hist time{color:var(--ink-3);font-size:12.5px;padding-top:2px}
+.pa-sugg li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.pa-sugg li:first-child{border-top:0}
+.pa-sugg .btn{flex:none}
+.pa-done{flex:none;font-size:12.5px;font-weight:600;color:var(--ok)}
+.pa-recap{font-size:16px;line-height:1.5;margin:6px 0 10px;font-weight:600}
+.pa-stale{background:var(--amber-wash);border-radius:10px;padding:8px 12px;font-size:13.5px;margin:4px 0 8px}
+.pa-mail{display:grid;gap:8px}.pa-mail label{display:grid;gap:4px;font-size:12.5px;color:var(--ink-2)}
+.pa-mail input,.pa-mail textarea{font:inherit;font-size:14.5px;line-height:1.55;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--input);color:var(--ink)}
+.pa-mail textarea{resize:vertical;min-height:220px}
+.pa-foot{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--ink-3);margin:6px 0 0}
+.pa-empty{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--line-strong,var(--line));border-radius:14px;padding:18px;margin-top:8px;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.pa-empty svg{flex:none;width:22px;height:22px;color:var(--lilac,#b9a4ff);margin-top:2px}.pa-empty p{margin:0}
+.mst.ai,.mst.prep{display:inline-flex;gap:4px;align-items:center}
+.mst.ai{background:rgba(185,164,255,.16);color:var(--lilac,#7a5fd6)}
+.mst.prep{background:rgba(110,160,255,.14);color:var(--sky)}
+.mst.ai svg{width:12px;height:12px}
+.pa-n{background:rgba(110,160,255,.1)}.pa-n>svg{color:var(--sky)!important}
+.pa-n.ai{background:rgba(185,164,255,.12)}.pa-n.ai>svg{color:var(--lilac,#7a5fd6)!important}
+.mtab-head .btns{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1325,8 +1368,13 @@ body:has(.app.collapsed) #mdrawer{width:calc(100vw - 76px)}
           <div class="span2"><span class="flabel">Actions from this meeting</span><div id="m-acts"></div></div>
         </div>
         <div class="m-main">
+          <div class="m-tabs" role="tablist" aria-label="Meeting sections"><button type="button" role="tab" data-mtab="notes" aria-selected="true">Notes</button><button type="button" role="tab" data-mtab="prep" aria-selected="false">Prep pack</button><button type="button" role="tab" data-mtab="ai" aria-selected="false">AI agent summary &amp; email <span class="dot" id="mt-ai-dot" hidden></span></button></div>
+          <div data-mpanel="notes">
           <div class="m-bar"><label for="m-body" style="margin:0">Notes</label><span class="muted" id="m-count" style="font-size:12.5px"></span><button type="button" class="btn" id="m-dict" aria-pressed="false"><span>Dictate</span></button></div>
           <textarea id="m-body" placeholder="Paste from OneNote, type, or dictate. Leave empty to log an upcoming meeting and add notes after."></textarea>
+          </div>
+          <div data-mpanel="prep" hidden></div>
+          <div data-mpanel="ai" hidden></div>
         </div>
       </div>
       <p id="m-meta"></p>
@@ -1651,8 +1699,9 @@ async function createFirebaseStore(cfg, onSignedIn, onSignedOut, onError) {
     partners: makeColl('partnerships'),
     feedback: makeColl('feedback'),
     meetings: makeColl('meetings'),
+    meetingAI: makeColl('meetingAI'),
     async signIn(email, pass) { await authM.signInWithEmailAndPassword(auth, email, pass); },
-    async signOut() { store.unsubscribe(); store.contacts.unsubscribe(); store.briefings.unsubscribe(); store.partners.unsubscribe(); store.feedback.unsubscribe(); store.meetings.unsubscribe(); await authM.signOut(auth); }
+    async signOut() { store.unsubscribe(); store.contacts.unsubscribe(); store.briefings.unsubscribe(); store.partners.unsubscribe(); store.feedback.unsubscribe(); store.meetings.unsubscribe(); store.meetingAI.unsubscribe(); await authM.signOut(auth); }
   });
   authM.onAuthStateChanged(auth, user => {
     if (user) { store.user = user.email || 'You'; onSignedIn(store); }
@@ -1664,7 +1713,7 @@ async function createFirebaseStore(cfg, onSignedIn, onSignedOut, onError) {
 
 /* ---------- state ---------- */
 const VIEWS = { home: 'Home', leads: 'Leads', contacts: 'Contacts', partners: 'Partnerships', proposal: 'Prep agent proposal', meetings: 'Meetings', pipeline: 'Pipeline', followups: 'Follow-ups', analytics: 'Analytics', revenue: 'Revenue', news: 'News brief' };
-const state = { meetings: [], mq: '', mediting: null, misNew: false, meetingsBlocked: false, feedback: [], ppick: null, ppTab: 'pack', ppOpen: '', fbBlocked: false, showDisq: (() => { try { return localStorage.getItem('astral-show-disqualified') === '1'; } catch { return false; } })(), partners: [], ptype: '', powner: '', pq: '', pediting: null, pisNew: false, briefings: [], nsel: null, ntab: 'script', type: '', ayear: '', ascope: 'open', contacts: [], interest: null, cowner: '', ccheck: '', csort: { k: 'name', dir: 1 }, cediting: null, cisNew: false, leads: [], view: 'home', stage: null, group: '', owner: '', q: '', sort: { k: 'opp', dir: 1 }, editing: null, isNew: false };
+const state = { aiMap: {}, aiBlocked: false, mtab: 'notes', mNextTab: '', meetings: [], mq: '', mediting: null, misNew: false, meetingsBlocked: false, feedback: [], ppick: null, ppTab: 'pack', ppOpen: '', fbBlocked: false, showDisq: (() => { try { return localStorage.getItem('astral-show-disqualified') === '1'; } catch { return false; } })(), partners: [], ptype: '', powner: '', pq: '', pediting: null, pisNew: false, briefings: [], nsel: null, ntab: 'script', type: '', ayear: '', ascope: 'open', contacts: [], interest: null, cowner: '', ccheck: '', csort: { k: 'name', dir: 1 }, cediting: null, cisNew: false, leads: [], view: 'home', stage: null, group: '', owner: '', q: '', sort: { k: 'opp', dir: 1 }, editing: null, isNew: false };
 let store = null;
 let lastFocus = null;
 const OPEN_STAGES = STAGES.filter(s => !s.closed);
@@ -2367,7 +2416,7 @@ function renderHome(host) {
       <button class="btn primary" type="button" data-act="new">${icon('plus')}New lead</button></div></div>
     ${AX_CORE}
   </section>
-  ${mNudgeHtml()}
+  ${mNudgeHtml()}${paNudgeHtml()}
   <div class="kpis">
     <button class="kpi" type="button" data-go="analytics"><div class="row"><span class="lbl">Pipeline value</span><span class="ic">${icon('target')}</span></div><div class="num">${moneyC(pv)}</div><div class="sub">${plural(open.length, 'open lead')}</div></button>
     <button class="kpi k-won" type="button" data-go="analytics"><div class="row"><span class="lbl">Weighted value</span><span class="ic">${icon('trophy')}</span></div><div class="num">${moneyC(wv)}</div><div class="sub">${pv ? Math.round(wv / pv * 100) + '% of pipeline value' : 'Add values to see this'}</div></button>
@@ -3946,7 +3995,7 @@ function mCard(m) {
   const d = mDay(m.date), st = mHasNotes(m) ? '' : mUpcoming(m) ? '<span class="mst up">Upcoming</span>' : mNeedsNotes(m) ? '<span class="mst need">Needs notes</span>' : '';
   return `<article class="mcard" data-mid="${esc(m.id)}">
     <div class="mdate" aria-hidden="true"><b>${d ? d.getDate() : '–'}</b><span>${d ? d.toLocaleDateString('en-GB', { month: 'short' }) : ''}</span></div>
-    <div class="mmain"><div class="mtop"><button type="button" class="co" data-mopen="${esc(m.id)}">${esc(m.title || m.org || 'Untitled')}</button>${st}</div>
+    <div class="mmain"><div class="mtop"><button type="button" class="co" data-mopen="${esc(m.id)}">${esc(m.title || m.org || 'Untitled')}</button>${st}${paChip(m)}</div>
       <div class="sub">${esc([m.kind, m.org, mDateText(m)].filter(Boolean).join(' · '))}</div>
       ${m.leadIds.length ? `<div class="mchips">${mLeadChips(m)}</div>` : ''}
       ${mHasNotes(m) ? `<p class="msnip">${esc(m.body.slice(0, 420))}</p>` : ''}
@@ -4008,7 +4057,8 @@ function openMeeting(id, preset) {
   $('#dl-orgs').innerHTML = [...new Set(state.contacts.map(x => x.company).concat(state.leads.map(x => x.company), state.partners.map(x => x.org), state.meetings.map(x => x.org)).filter(Boolean))].sort().map(o => `<option value="${esc(o)}">`).join('');
   $('#scrim').hidden = false;
   const d = $('#mdrawer'); d.classList.add('open'); d.setAttribute('aria-hidden', 'false'); d.querySelector('.dr-body').scrollTop = 0;
-  setTimeout(() => { if (!d.contains(document.activeElement)) (m.title ? $('#m-body') : $('#m-title')).focus(); }, 30);
+  paAfterOpen();
+  setTimeout(() => { if (!d.contains(document.activeElement)) { if (state.mtab === 'notes') (m.title ? $('#m-body') : $('#m-title')).focus(); else d.querySelector('[data-mtab][aria-selected="true"]').focus(); } }, 30);
 }
 
 // actions raised in a meeting live on the linked lead's action list
@@ -4112,7 +4162,7 @@ function mNudgeHtml() {
 function mLeadTabHtml(l) {
   const ms = l && l.id ? mForLead(l) : [];
   return `<div class="mtab-head"><p class="sp-intro" style="margin:0">Meetings and notes for this lead and ${esc(l && l.company ? l.company : 'its organisation')}. Notes save on their own, separately from the lead.</p>
-    <button type="button" class="btn primary" data-mnew-lead="${esc(l && l.id ? l.id : '')}"${state.isNew ? ' disabled title="Save the lead first"' : ''}>${icon('plus')}Add meeting note</button></div>
+    <div class="btns"><button type="button" class="btn" data-mprep-lead="${esc(l && l.id ? l.id : '')}"${state.isNew ? ' disabled title="Save the lead first"' : ''}>Prep for a meeting</button><button type="button" class="btn primary" data-mnew-lead="${esc(l && l.id ? l.id : '')}"${state.isNew ? ' disabled title="Save the lead first"' : ''}>${icon('plus')}Add meeting note</button></div></div>
     ${ms.length ? ms.map(mCard).join('') : '<div class="pempty">No meetings or notes yet.</div>'}`;
 }
 async function loadExampleMeetings() {
@@ -4124,7 +4174,7 @@ async function loadExampleMeetings() {
     { title: 'Example: intro meeting at the Suppliers\' Event', kind: 'Conference', date: d(-5), org: te ? te.company : 'Tokamak Energy', leadIds: te ? [te.id] : [], attendees: 'Procurement manager' },
     { title: 'Example: framework pricing discussion', kind: 'Meeting', date: d(4), time: '14:00', org: te ? te.company : 'Tokamak Energy', leadIds: te ? [te.id] : [], attendees: 'Procurement manager, engineering lead' }
   ].map((x, i) => normaliseMeeting(Object.assign(blankMeeting(), x, { by: who(), updatedBy: who() })));
-  await store.meetings.saveMany(ex); toast('Example notes added');
+  await store.meetings.saveMany(ex); await paExamples(ex); toast('Example notes added');
 }
 function bindMeetings() {
   const view = $('#view');
@@ -4336,6 +4386,7 @@ function bindUI() {
   bindPartners();
   bindProposal();
   bindMeetings();
+  bindPrepAgent();
   $('#flt-group').addEventListener('change', e => { state.group = e.target.value; render(); });
   $('#flt-owner').addEventListener('change', e => { state.owner = e.target.value; render(); });
   $('#flt-type').addEventListener('change', e => { state.type = e.target.value; render(); });
@@ -4477,6 +4528,217 @@ function onBriefings(arr) { state.newsBlocked = false; state.briefings = arr.fil
 function onData(arr) { state.leads = arr.map(normalise); render(); mLeadsChanged(); }
 function onContacts(arr) { state.contacts = arr.map(normaliseContact); render(); if (state.cediting && $('#cdrawer').classList.contains('open')) {} }
 
+// ---------- prep agent: prep pack (instant) + Claude's summary, actions, follow-up email and CRM updates ----------
+const AI_TIMES = 'around 8am, 12:30pm and 5:30pm on weekdays';
+const AI_FIELDS = { stage: 'Stage', value: 'Value', closeDate: 'Close date' };
+const AI_SPARK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>';
+// same key the bridge job uses, so the CRM can tell if the notes changed after Claude read them
+function bodyKey(s) { s = String(s || '').trim(); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + ':' + s.length; }
+const aiFor = m => (m && state.aiMap && state.aiMap[m.id]) || null;
+const aiFresh = (m, a) => !!(a && m && a.src === bodyKey(m.body));
+function aiSeen() { try { return JSON.parse(localStorage.getItem('astral-ai-seen') || '[]'); } catch { return []; } }
+function aiMarkSeen(id) { try { const s = aiSeen(); if (!s.includes(id)) localStorage.setItem('astral-ai-seen', JSON.stringify(s.concat(id).slice(-300))); } catch {} }
+function onMeetingAI(arr) {
+  state.aiBlocked = false;
+  state.aiMap = Object.fromEntries((arr || []).filter(x => x && x.id).map(x => [x.id, x]));
+  if ($('#mdrawer').classList.contains('open') && state.mediting) paRender();
+  render();
+}
+
+// ---- context of the open meeting (reads the form, so the pack follows edits) ----
+function paCtx() {
+  const m = state.mediting || blankMeeting();
+  const org = ($('#m-org').value || '').trim(), date = $('#m-date').value || today();
+  let leadIds = [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value);
+  const k = orgKey(org);
+  const leads = (leadIds.length ? leadIds.map(id => state.leads.find(l => l.id === id)) : state.leads.filter(l => k && orgKey(l.company) === k)).filter(Boolean);
+  leadIds = leads.map(l => l.id);
+  const rel = state.meetings.filter(x => x.id !== m.id && ((k && orgKey(x.org) === k) || x.leadIds.some(id => leadIds.includes(id))))
+    .sort((a, b) => ((b.date || '') + (b.time || '')).localeCompare((a.date || '') + (a.time || '')));
+  const before = rel.filter(x => mHasNotes(x) && (x.date || '') <= date);
+  return { m, org, date, leads, rel, prev: before[0] || null };
+}
+const paShort = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s\S*$/, '') + '…' : s; };
+function paLeadLine(l) { return `${oppTitle(l)}: ${stageOf(l.stage).label}${l.value ? ', ' + money(l.value) : ''}${l.closeDate ? ', close ' + shortMonth(l.closeDate) : ''}${l.owner ? ', owner ' + l.owner : ''}`; }
+function paOpenActs(leads) { return leads.flatMap(l => (l.actions || []).filter(a => !a.done).map(a => ({ a, l }))).sort((x, y) => (x.a.due || '9999').localeCompare(y.a.due || '9999')); }
+function paChanges(c) {
+  const since = c.prev ? c.prev.date : ymd(new Date(Date.now() - 30 * 864e5));
+  const out = [];
+  c.leads.forEach(l => (l.activity || []).forEach(a => { if ((a.at || '').slice(0, 10) > since && !/^Lead added$/.test(a.text)) out.push({ at: a.at, text: a.text, who: personName(a.by), lead: oppTitle(l) }); }));
+  if (c.org && newsKey(c.org).length >= 3) state.briefings.filter(b => b.kind !== 'weekly' && b.date > since).forEach(b => (b.stories || []).forEach(s => { if ((s.orgs || []).some(o => newsHit(o.name, c.org))) out.push({ at: b.date, text: 'In the news: ' + s.headline, who: 'News brief', news: (s.sources || []).map(x => safeUrl(x.url)).find(Boolean) }); }));
+  c.rel.filter(x => (x.date || '') > since && x.id !== (c.prev && c.prev.id) && (x.date || '') <= c.date).forEach(x => out.push({ at: x.date, text: `${x.kind}: ${x.title || x.org}`, who: personName(x.by) }));
+  return { since, items: out.sort((a, b) => (b.at || '').localeCompare(a.at || '')) };
+}
+function paSummaryHtml(x) {
+  const a = aiFor(x);
+  if (a && aiFresh(x, a) && (a.summary || []).length) return `<ul class="pa-bul">${a.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`;
+  return `<p class="pa-snip">${esc(paShort(x.body, 600))}</p>`;
+}
+function paPrepHtml() {
+  const c = paCtx();
+  if (!c.org && !c.leads.length) return `<div class="pa-empty">${AI_SPARK}<p>Add the organisation or link a lead, and the prep pack builds itself from past notes, the lead, open actions and the news brief.</p></div>`;
+  const ch = paChanges(c), acts = paOpenActs(c.leads), td = today();
+  const last = c.prev ? `<section class="pa-sec"><h4>Last time <span>${esc(mDateText(c.prev))} · ${esc(personName(c.prev.by))}</span></h4>
+      <p class="pa-t"><b>${esc(c.prev.title || c.prev.org)}</b>${c.prev.attendees ? ` <span class="muted">with ${esc(c.prev.attendees)}</span>` : ''}</p>
+      ${paSummaryHtml(c.prev)}
+      <details class="pa-full"><summary>Full notes</summary><div class="pa-notes">${esc(c.prev.body)}</div></details></section>`
+    : `<section class="pa-sec"><h4>Last time</h4><p class="muted">No earlier notes with ${esc(c.org || 'them')} on record. This looks like the first one.</p></section>`;
+  return `<div class="pa-head"><div><h3>Prep pack${c.org ? ': ' + esc(c.org) : ''}</h3><p class="muted">Built from the CRM just now. Updates as you change the organisation or linked leads.</p></div>
+      <div class="pa-btns"><button type="button" class="btn" data-pa="copy">Copy handover brief</button><button type="button" class="btn" data-pa="mail">Email to a colleague</button></div></div>
+    ${c.leads.length ? `<section class="pa-sec"><h4>Where it stands</h4><ul class="pa-list">${c.leads.map(l => `<li><b>${esc(oppTitle(l))}</b> <span class="pill" style="--c:${stageOf(l.stage).color}">${esc(stageOf(l.stage).label)}</span><small>${esc([l.value ? money(l.value) : '', l.closeDate ? 'close ' + shortMonth(l.closeDate) : '', l.owner ? 'owner ' + l.owner : ''].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul></section>` : ''}
+    ${last}
+    <section class="pa-sec"><h4>What's changed since ${c.prev ? 'then' : 'the last 30 days'} <span>since ${esc(dateFmt.format(parseYmd(ch.since)))}</span></h4>
+      ${ch.items.length ? `<ul class="pa-list">${ch.items.slice(0, 12).map(i => `<li>${i.news ? `<a href="${esc(i.news)}" target="_blank" rel="noopener noreferrer">${esc(i.text)}</a>` : esc(i.text)}<small>${esc([(i.at || '').length >= 10 ? dateFmt.format(parseYmd(i.at.slice(0, 10))) : '', i.who, i.lead].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>` : '<p class="muted">Nothing logged since then.</p>'}</section>
+    <section class="pa-sec"><h4>Open actions</h4>
+      ${acts.length ? `<ul class="pa-list">${acts.map(({ a, l }) => `<li${a.due && a.due < td ? ' class="over"' : ''}>${esc(a.text)}<small>${esc([oppTitle(l), a.due ? (a.due < td ? 'overdue, ' : 'due ') + dateFmt.format(parseYmd(a.due)) : 'no date', a.owner || l.owner].filter(Boolean).join(' · '))}</small></li>`).join('')}</ul>` : '<p class="muted">No open actions.</p>'}</section>
+    <section class="pa-sec"><h4>History <span>${plural(c.rel.length, 'meeting')}</span></h4>
+      ${c.rel.length ? `<ul class="pa-hist">${c.rel.slice(0, 20).map(x => { const a = aiFor(x); return `<li><time>${esc(x.date ? dateFmt.format(parseYmd(x.date)) + (x.date.slice(0, 4) !== td.slice(0, 4) ? ' ' + x.date.slice(0, 4) : '') : 'No date')}</time><div><b>${esc(x.title || x.org)}</b> <span class="muted">${esc(x.kind)} · ${esc(personName(x.by))}</span><small>${esc(a && aiFresh(x, a) && a.recap ? a.recap : mHasNotes(x) ? paShort(x.body, 160) : mUpcoming(x) ? 'Upcoming' : 'No notes yet')}</small></div></li>`; }).join('')}</ul>` : '<p class="muted">No meetings with them yet.</p>'}</section>`;
+}
+function paHandoverText() {
+  const c = paCtx(), ch = paChanges(c), acts = paOpenActs(c.leads), L = [];
+  L.push(`Handover: ${c.org || c.leads.map(oppTitle).join(', ')} (${dateFmt.format(parseYmd(today()))})`, '');
+  if (c.leads.length) { L.push('Where it stands'); c.leads.forEach(l => L.push('- ' + paLeadLine(l))); L.push(''); }
+  if (c.prev) {
+    const a = aiFor(c.prev);
+    L.push(`Last meeting: ${c.prev.title || c.prev.org}, ${mDateText(c.prev)} (${personName(c.prev.by)})`);
+    if (a && aiFresh(c.prev, a) && (a.summary || []).length) a.summary.forEach(s => L.push('- ' + s)); else L.push(paShort(c.prev.body, 900));
+    L.push('');
+  }
+  if (ch.items.length) { L.push('Since then'); ch.items.slice(0, 8).forEach(i => L.push('- ' + i.text)); L.push(''); }
+  if (acts.length) { L.push('Open actions'); acts.forEach(({ a, l }) => L.push(`- ${a.text} (${[a.owner || l.owner, a.due ? 'due ' + a.due : ''].filter(Boolean).join(', ')})`)); L.push(''); }
+  const people = [...new Set(c.rel.flatMap(x => (x.attendees || '').split(/[,;]/).map(s => s.trim())).filter(Boolean))];
+  if (people.length) { L.push('People we have met: ' + people.slice(0, 12).join(', '), ''); }
+  if (c.rel.length) { L.push('Meeting history'); c.rel.slice(0, 10).forEach(x => { const a = aiFor(x); L.push(`- ${x.date || 'No date'} ${x.title || x.org}${a && aiFresh(x, a) && a.recap ? ': ' + a.recap : ''}`); }); }
+  return L.join('\n').trim();
+}
+async function paCopy(text, what) {
+  try { await navigator.clipboard.writeText(text); toast(what + ' copied'); }
+  catch { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); toast(what + ' copied'); } catch { toast('Could not copy. Select the text and copy it instead.'); } t.remove(); }
+}
+const paMailto = (to, subject, body) => `mailto:${encodeURIComponent(to || '').replace(/%40/g, '@')}?subject=${encodeURIComponent(subject || '')}&body=${encodeURIComponent((body || '').slice(0, 1800))}`;
+
+// ---- Claude tab ----
+function paAiHtml() {
+  const m = state.mediting;
+  if (state.aiBlocked) return `<div class="pa-empty">${AI_SPARK}<p>The AI agent's summaries need one more step. Ask an admin to add the meetingAI section to the Firestore rules.</p></div>`;
+  if (!m || state.misNew || !mHasNotes(m)) return `<div class="pa-empty">${AI_SPARK}<p><b>After the meeting, save your notes here.</b> The AI agent reads new notes ${AI_TIMES} and adds a summary, the actions it spotted, a follow-up email ready to send, and suggested CRM updates you can apply with one click.</p></div>`;
+  const a = aiFor(m);
+  if (!a) return `<div class="pa-empty">${AI_SPARK}<p><b>The AI agent hasn't read these notes yet.</b> It runs ${AI_TIMES}, so the summary and follow-up email will be here after the next run.</p></div>`;
+  const fresh = aiFresh(m, a), lead = id => state.leads.find(l => l.id === id);
+  const acts = (a.actions || []).map((x, i) => {
+    const l = lead(x.leadId) || (m.leadIds.length === 1 ? lead(m.leadIds[0]) : null);
+    const has = l && (l.actions || []).some(y => y.meetingId === m.id && y.text.trim().toLowerCase() === String(x.text).trim().toLowerCase());
+    return `<li><div><b>${esc(x.text)}</b><small>${esc([l ? oppTitle(l) : 'No lead linked', x.owner, x.due ? 'due ' + dateFmt.format(parseYmd(x.due)) : ''].filter(Boolean).join(' · '))}</small></div>
+      ${has ? '<span class="pa-done">Added</span>' : l ? `<button type="button" class="btn" data-pa-act="${i}">Add to lead</button>` : ''}</li>`;
+  }).join('');
+  const crm = (a.crm || []).map((x, i) => {
+    const l = lead(x.leadId); if (!l || !AI_FIELDS[x.field]) return '';
+    const cur = x.field === 'stage' ? l.stage : x.field === 'value' ? +l.value || 0 : l.closeDate;
+    const shown = x.field === 'stage' ? stageOf(x.value).label : x.field === 'value' ? money(+x.value) : dateFmt.format(parseYmd(x.value));
+    const done = String(cur) === String(x.field === 'value' ? +x.value : x.value);
+    return `<li><div><b>${esc(oppTitle(l))}: ${esc(AI_FIELDS[x.field])} → ${esc(shown)}</b><small>${esc(x.why || '')}</small></div>${done ? '<span class="pa-done">Done</span>' : `<button type="button" class="btn" data-pa-crm="${i}">Apply</button>`}</li>`;
+  }).join('');
+  const e = a.email;
+  aiMarkSeen(m.id);
+  return `${fresh ? '' : `<p class="pa-stale">These notes changed after the AI agent read them. It will refresh this ${AI_TIMES}.</p>`}
+    ${a.recap ? `<p class="pa-recap">${esc(a.recap)}</p>` : ''}
+    <section class="pa-sec"><h4>Summary</h4><ul class="pa-bul">${(a.summary || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>
+    ${(a.decisions || []).length ? `<section class="pa-sec"><h4>Agreed</h4><ul class="pa-bul">${a.decisions.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : ''}
+    ${acts ? `<section class="pa-sec"><h4>Actions the agent spotted</h4><ul class="pa-sugg">${acts}</ul></section>` : ''}
+    ${crm ? `<section class="pa-sec"><h4>Suggested CRM updates</h4><ul class="pa-sugg">${crm}</ul></section>` : ''}
+    ${e && e.body ? `<section class="pa-sec"><h4>Follow-up email</h4>
+      <div class="pa-mail"><label>To<input id="pa-to" value="${esc(e.to || '')}" placeholder="Their email" autocomplete="off"></label><label>Subject<input id="pa-subj" value="${esc(e.subject || '')}" autocomplete="off"></label>
+      <textarea id="pa-body" rows="12">${esc(e.body)}</textarea>
+      <div class="pa-btns"><button type="button" class="btn" data-pa="copymail">Copy email</button><button type="button" class="btn primary" data-pa="openmail">Open in Outlook</button></div></div></section>` : ''}
+    <p class="pa-foot">${AI_SPARK} Written by the AI agent from the notes, ${esc(rel(a.at))}. Check before sending or applying.</p>`;
+}
+async function paAddAct(i) {
+  const m = state.mediting, a = aiFor(m), x = a && (a.actions || [])[i]; if (!x) return;
+  const leadId = state.leads.some(l => l.id === x.leadId) ? x.leadId : m.leadIds[0]; if (!leadId) return;
+  const act = { id: actId(), text: x.text, due: /^\d{4}-\d{2}-\d{2}$/.test(x.due || '') ? x.due : '', owner: x.owner || '', done: false, doneAt: '', by: who(), at: new Date().toISOString(), meetingId: m.id };
+  try { await mWriteAction(leadId, act); toast('Action added to the lead'); mActsHtml(); paRender(); } catch (err) { toast('Could not add: ' + (err.message || err)); }
+}
+async function paApply(i) {
+  const m = state.mediting, a = aiFor(m), x = a && (a.crm || [])[i]; if (!x) return;
+  const cur = state.leads.find(l => l.id === x.leadId); if (!cur || !AI_FIELDS[x.field]) return;
+  const l = normalise(JSON.parse(JSON.stringify(cur))), now = new Date().toISOString();
+  let txt;
+  if (x.field === 'stage') { if (!STAGES.some(s => s.id === x.value)) return; l.stage = x.value; txt = 'Moved to ' + stageOf(x.value).label; }
+  else if (x.field === 'value') { l.value = Math.max(0, +x.value || 0); txt = 'Value changed to ' + money(l.value); }
+  else { if (!/^\d{4}-\d{2}-\d{2}$/.test(x.value)) return; l.closeDate = x.value; txt = 'Close date changed to ' + x.value; }
+  l.activity = (l.activity || []).concat({ at: now, by: who(), text: `${txt} (from the notes of "${m.title || m.org}")` }); l.updated = now;
+  try { await store.save(l); toast(txt); mLeadPicker($('#m-org').value.trim(), [...$('#m-leads').querySelectorAll('input:checked')].map(x => x.value)); paRender(); } catch (err) { toast('Could not update: ' + (err.message || err)); }
+}
+
+// ---- tabs in the meeting window ----
+function paTab(t) {
+  state.mtab = t;
+  document.querySelectorAll('#mdrawer [data-mtab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mtab === t)));
+  document.querySelectorAll('#mdrawer [data-mpanel]').forEach(p => p.hidden = p.dataset.mpanel !== t);
+  paRender();
+}
+function paRender() {
+  const m = state.mediting; if (!m) return;
+  const a = aiFor(m), dot = $('#mt-ai-dot');
+  if (dot) { dot.hidden = !(a && aiFresh(m, a)); }
+  if (state.mtab === 'prep') $('[data-mpanel="prep"]').innerHTML = paPrepHtml();
+  if (state.mtab === 'ai') $('[data-mpanel="ai"]').innerHTML = paAiHtml();
+}
+function paAfterOpen() {
+  const m = state.mediting, want = state.mNextTab; state.mNextTab = '';
+  paTab(want || (!state.misNew && mHasNotes(m) ? 'notes' : (state.misNew && !(m.org || m.leadIds.length)) ? 'notes' : 'prep'));
+}
+function paChip(m) {
+  const a = aiFor(m);
+  if (mHasNotes(m) && a && aiFresh(m, a)) return `<span class="mst ai">${AI_SPARK}Summary ready</span>`;
+  if (mUpcoming(m) || (!mHasNotes(m) && m.date === today())) return '<span class="mst prep">Prep pack</span>';
+  return '';
+}
+function paNudgeHtml() {
+  const td = today(), soon = ymd(new Date(Date.now() + 2 * 864e5)), out = [];
+  const up = state.meetings.filter(m => !mHasNotes(m) && m.date >= td && m.date <= soon).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  if (up.length) out.push(`<div class="mnudge pa-n" role="status">${AI_SPARK}<div><b>Coming up:</b> ${up.slice(0, 3).map(m => `<button type="button" class="co" data-mopen="${esc(m.id)}" data-mtab-open="prep">${esc(m.title || m.org)}</button> <span class="muted">(${esc(m.date === td ? 'today' + (m.time ? ' ' + m.time : '') : mDateText(m))})</span>`).join(', ')}. The prep pack is ready.</div></div>`);
+  const seen = aiSeen(), cut = new Date(Date.now() - 5 * 864e5).toISOString();
+  const ready = state.meetings.filter(m => { const a = aiFor(m); return a && aiFresh(m, a) && a.email && a.email.body && (a.at || '') > cut && mMine(m) && !seen.includes(m.id); });
+  if (ready.length) out.push(`<div class="mnudge pa-n ai" role="status">${AI_SPARK}<div><b>The AI agent has read your notes.</b> Summary and follow-up email ready for ${ready.slice(0, 3).map(m => `<button type="button" class="co" data-mopen="${esc(m.id)}" data-mtab-open="ai">${esc(m.title || m.org)}</button>`).join(', ')}${ready.length > 3 ? ` and ${ready.length - 3} more` : ''}.</div></div>`);
+  return out.join('');
+}
+function bindPrepAgent() {
+  document.addEventListener('click', e => { const o = e.target.closest('[data-mtab-open]'); if (o) state.mNextTab = o.dataset.mtabOpen; }, true);
+  $('#mdrawer').addEventListener('click', e => {
+    const t = e.target.closest('[data-mtab]'); if (t) { paTab(t.dataset.mtab); return; }
+    const p = e.target.closest('[data-pa]');
+    if (p) {
+      const k = p.dataset.pa;
+      if (k === 'copy') paCopy(paHandoverText(), 'Handover brief');
+      else if (k === 'mail') { const c = paCtx(); location.href = paMailto('', 'Handover: ' + (c.org || 'meeting prep'), paHandoverText()); }
+      else if (k === 'copymail') paCopy(`Subject: ${$('#pa-subj').value}\n\n${$('#pa-body').value}`, 'Email');
+      else if (k === 'openmail') location.href = paMailto($('#pa-to').value.trim(), $('#pa-subj').value, $('#pa-body').value);
+      return;
+    }
+    const ac = e.target.closest('[data-pa-act]'); if (ac) { ac.disabled = true; paAddAct(+ac.dataset.paAct); return; }
+    const cr = e.target.closest('[data-pa-crm]'); if (cr) { cr.disabled = true; paApply(+cr.dataset.paCrm); return; }
+  });
+  let t = null; const re = () => { clearTimeout(t); t = setTimeout(() => { if (state.mtab === 'prep') paRender(); }, 250); };
+  ['#m-org', '#m-date'].forEach(s => $(s).addEventListener('input', re)); $('#m-leads').addEventListener('change', re);
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-mprep-lead]'); if (!b || b.disabled) return;
+    const l = state.leads.find(x => x.id === b.dataset.mprepLead); closeDrawer(); state.mNextTab = 'prep';
+    openMeeting(null, l ? { org: l.company, leadIds: [l.id], title: 'Meeting with ' + (l.company || oppTitle(l)) } : {});
+  }, true);
+}
+function paExamples(ms) {
+  const m = ms.find(x => mHasNotes(x)); if (!m || !store.meetingAI) return;
+  const l = m.leadIds[0];
+  return store.meetingAI.save({ id: m.id, src: bodyKey(m.body), at: new Date().toISOString(),
+    recap: 'Campaign 1 went well; campaign 2 (6 more samples) is approved in principle, pending a revised quote and two Q1 date options.',
+    summary: ['Happy with the data quality from campaign 1.', 'Want to repeat with 6 more samples in campaign 2.', 'Budget approved in principle; formal sign-off expected in January.', 'Concern about post-irradiation examination turnaround.'],
+    decisions: ['We send two Q1 date options and a revised quote by the end of the month.', 'We share our PIE partner options.'],
+    actions: [{ text: 'Send revised quote for campaign 2', owner: 'Harriet', due: ymd(new Date(Date.now() + 9 * 864e5)), leadId: l }, { text: 'Send two Q1 date options', owner: 'Jiffin', due: ymd(new Date(Date.now() + 5 * 864e5)), leadId: l }, { text: 'Share PIE partner options', owner: '', due: '', leadId: l }],
+    crm: l ? [{ leadId: l, field: 'stage', value: 'proposal', why: 'They asked for a revised quote, so this is now in proposal.' }, { leadId: l, field: 'closeDate', value: ymd(new Date(new Date().getFullYear() + 1, 0, 31)), why: 'Formal sign-off is expected in January.' }] : [],
+    email: { to: '', subject: 'Campaign 2: next steps', body: 'Hi,\n\nThanks for your time today, and good to hear campaign 1 worked well for you.\n\nAs agreed, we will send:\n• two date options for Q1\n• a revised quote for the 6 extra samples, by the end of the month\n• our post-irradiation examination partner options, so you can see the turnaround times\n\nIf anything changes on the January sign-off, just let me know.\n\nBest wishes,\nHarriet' } });
+}
+
 async function start() {
   state.view = routeFromHash();
   bindUI();
@@ -4489,6 +4751,7 @@ async function start() {
     store.partners = createLocalStore('astral-bd-partnerships-v1');
     store.feedback = createLocalStore('astral-bd-feedback-v1');
     store.meetings = createLocalStore('astral-bd-meetings-v1');
+    store.meetingAI = createLocalStore('astral-bd-meetingai-v1');
     setStatus(false, 'Demo mode', 'Saved in this browser');
     setUser('');
     setBanner('Demo mode: leads are saved in this browser only. Add your Firebase details in config.js to share the pipeline with the team.');
@@ -4498,6 +4761,7 @@ async function start() {
     store.partners.subscribe(onPartners);
     store.feedback.subscribe(onFeedback);
     store.meetings.subscribe(onMeetings);
+    store.meetingAI.subscribe(onMeetingAI);
     return;
   }
   setStatus(false, 'Connecting', 'Firebase');
@@ -4526,9 +4790,10 @@ async function start() {
         s.partners.subscribe(onPartners);
         s.feedback.subscribe(onFeedback);
         s.meetings.subscribe(onMeetings);
+        s.meetingAI.subscribe(onMeetingAI);
       },
       () => {
-        store = null; state.leads = []; state.contacts = []; state.briefings = []; state.partners = []; state.feedback = []; state.ppick = null; state.meetings = []; render();
+        store = null; state.leads = []; state.contacts = []; state.briefings = []; state.partners = []; state.feedback = []; state.ppick = null; state.meetings = []; state.aiMap = {}; render();
         setStatus(false, 'Signed out', 'Sign in to see leads');
         setUser('');
         if (!dlg.open) dlg.showModal();
@@ -4536,6 +4801,7 @@ async function start() {
       (err, coll) => {
         const denied = err && err.code === 'permission-denied';
         if (denied && coll === 'briefings') { state.newsBlocked = true; if (state.view === 'news') render(); return; }
+        if (denied && coll === 'meetingAI') { state.aiBlocked = true; return; }
         if (denied && coll === 'meetings') { state.meetingsBlocked = true; if (state.view === 'meetings') render(); return; }
         if (denied && coll === 'feedback') { state.fbBlocked = true; return; }
         if (denied && coll === 'partnerships') { state.partnersBlocked = true; if (state.view === 'partners') render(); return; }
