@@ -4620,10 +4620,10 @@ const paMailto = (to, subject, body) => `mailto:${encodeURIComponent(to || '').r
 // ---- Claude tab ----
 function paAiHtml() {
   const m = state.mediting;
-  if (state.aiBlocked) return `<div class="pa-empty">${AI_SPARK}<p>Claude's summaries need one more step. Ask an admin to add the meetingAI section to the Firestore rules.</p></div>`;
-  if (!m || state.misNew || !mHasNotes(m)) return `<div class="pa-empty">${AI_SPARK}<p><b>After the meeting, save your notes here.</b> Claude reads new notes ${AI_TIMES} and adds a summary, the actions it spotted, a follow-up email ready to send, and suggested CRM updates you can apply with one click.</p></div>`;
+  if (state.aiBlocked) return `<div class="pa-empty">${AI_SPARK}<p>The AI agent's summaries need one more step. Ask an admin to add the meetingAI section to the Firestore rules.</p></div>`;
+  if (!m || state.misNew || !mHasNotes(m)) return `<div class="pa-empty">${AI_SPARK}<p><b>After the meeting, save your notes here.</b> The AI agent reads new notes ${AI_TIMES} and adds a summary, the actions it spotted, a follow-up email ready to send, and suggested CRM updates you can apply with one click.</p></div>`;
   const a = aiFor(m);
-  if (!a) return `<div class="pa-empty">${AI_SPARK}<p><b>Claude hasn't read these notes yet.</b> It runs ${AI_TIMES}, so the summary and follow-up email will be here after the next run.</p></div>`;
+  if (!a) return `<div class="pa-empty">${AI_SPARK}<p><b>The AI agent hasn't read these notes yet.</b> It runs ${AI_TIMES}, so the summary and follow-up email will be here after the next run.</p></div>`;
   const fresh = aiFresh(m, a), lead = id => state.leads.find(l => l.id === id);
   const acts = (a.actions || []).map((x, i) => {
     const l = lead(x.leadId) || (m.leadIds.length === 1 ? lead(m.leadIds[0]) : null);
@@ -4640,17 +4640,17 @@ function paAiHtml() {
   }).join('');
   const e = a.email;
   aiMarkSeen(m.id);
-  return `${fresh ? '' : `<p class="pa-stale">These notes changed after Claude read them. It will refresh this ${AI_TIMES}.</p>`}
+  return `${fresh ? '' : `<p class="pa-stale">These notes changed after the AI agent read them. It will refresh this ${AI_TIMES}.</p>`}
     ${a.recap ? `<p class="pa-recap">${esc(a.recap)}</p>` : ''}
     <section class="pa-sec"><h4>Summary</h4><ul class="pa-bul">${(a.summary || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>
     ${(a.decisions || []).length ? `<section class="pa-sec"><h4>Agreed</h4><ul class="pa-bul">${a.decisions.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : ''}
-    ${acts ? `<section class="pa-sec"><h4>Actions Claude spotted</h4><ul class="pa-sugg">${acts}</ul></section>` : ''}
+    ${acts ? `<section class="pa-sec"><h4>Actions the agent spotted</h4><ul class="pa-sugg">${acts}</ul></section>` : ''}
     ${crm ? `<section class="pa-sec"><h4>Suggested CRM updates</h4><ul class="pa-sugg">${crm}</ul></section>` : ''}
     ${e && e.body ? `<section class="pa-sec"><h4>Follow-up email</h4>
       <div class="pa-mail"><label>To<input id="pa-to" value="${esc(e.to || '')}" placeholder="Their email" autocomplete="off"></label><label>Subject<input id="pa-subj" value="${esc(e.subject || '')}" autocomplete="off"></label>
       <textarea id="pa-body" rows="12">${esc(e.body)}</textarea>
       <div class="pa-btns"><button type="button" class="btn" data-pa="copymail">Copy email</button><button type="button" class="btn primary" data-pa="openmail">Open in Outlook</button></div></div></section>` : ''}
-    <p class="pa-foot">${AI_SPARK} Written by Claude from the notes, ${esc(rel(a.at))}. Check before sending or applying.</p>`;
+    <p class="pa-foot">${AI_SPARK} Written by the AI agent from the notes, ${esc(rel(a.at))}. Check before sending or applying.</p>`;
 }
 async function paAddAct(i) {
   const m = state.mediting, a = aiFor(m), x = a && (a.actions || [])[i]; if (!x) return;
@@ -4700,7 +4700,7 @@ function paNudgeHtml() {
   if (up.length) out.push(`<div class="mnudge pa-n" role="status">${AI_SPARK}<div><b>Coming up:</b> ${up.slice(0, 3).map(m => `<button type="button" class="co" data-mopen="${esc(m.id)}" data-mtab-open="prep">${esc(m.title || m.org)}</button> <span class="muted">(${esc(m.date === td ? 'today' + (m.time ? ' ' + m.time : '') : mDateText(m))})</span>`).join(', ')}. The prep pack is ready.</div></div>`);
   const seen = aiSeen(), cut = new Date(Date.now() - 5 * 864e5).toISOString();
   const ready = state.meetings.filter(m => { const a = aiFor(m); return a && aiFresh(m, a) && a.email && a.email.body && (a.at || '') > cut && mMine(m) && !seen.includes(m.id); });
-  if (ready.length) out.push(`<div class="mnudge pa-n ai" role="status">${AI_SPARK}<div><b>Claude has read your notes.</b> Summary and follow-up email ready for ${ready.slice(0, 3).map(m => `<button type="button" class="co" data-mopen="${esc(m.id)}" data-mtab-open="ai">${esc(m.title || m.org)}</button>`).join(', ')}${ready.length > 3 ? ` and ${ready.length - 3} more` : ''}.</div></div>`);
+  if (ready.length) out.push(`<div class="mnudge pa-n ai" role="status">${AI_SPARK}<div><b>The AI agent has read your notes.</b> Summary and follow-up email ready for ${ready.slice(0, 3).map(m => `<button type="button" class="co" data-mopen="${esc(m.id)}" data-mtab-open="ai">${esc(m.title || m.org)}</button>`).join(', ')}${ready.length > 3 ? ` and ${ready.length - 3} more` : ''}.</div></div>`);
   return out.join('');
 }
 function bindPrepAgent() {
